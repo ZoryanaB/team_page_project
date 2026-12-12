@@ -1,28 +1,22 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ShieldCheck, Target, HeartHandshake, Sparkles } from 'lucide-react';
 
-import {
-  ShieldCheck,
-  Target,
-  HeartHandshake,
-  Sparkles,
-} from "lucide-react";
+import defaultPhoto from './images/default.png';
+import zoryxPhoto from './images/zoryx.png';
+import sofiaPhoto from './images/sofia.png';
+import anastasiaPhoto from './images/anastasia.png';
+import antonPhoto from './images/anton.png';
+import olgaPhoto from './images/olga.png';
+import vasiaPhoto from './images/vasia.png';
 
-import defaultPhoto from "./images/default.png";
-import zoryxPhoto from "./images/zoryx.png";
-import sofiaPhoto from "./images/sofia.png";
-import anastasiaPhoto from "./images/anastasia.png";
-import antonPhoto from "./images/anton.png";
-import olgaPhoto from "./images/olga.png";
-import vasiaPhoto from "./images/vasia.png";
-
-import AIAcknowledgment from "./components/AIAcknowledgment";
+import AIAcknowledgment from './components/AIAcknowledgment';
 
 // ============================================
 // 1. TYPES
 // ============================================
 
-type Language = "en" | "ua";
+type Language = 'en' | 'ua';
 
 type MemberProfile = {
   id: string;
@@ -39,13 +33,13 @@ type MemberProfile = {
 };
 
 type ProfileFieldKey =
-  | "about"
-  | "experience"
-  | "fullstack"
-  | "goals"
-  | "superpower"
-  | "helpful"
-  | "future";
+  | 'about'
+  | 'experience'
+  | 'fullstack'
+  | 'goals'
+  | 'superpower'
+  | 'helpful'
+  | 'future';
 
 type TeamHighlight = {
   title: string;
@@ -107,94 +101,160 @@ const createMember = (
 
 const allMembers: MemberProfile[] = [
   createMember(
-    "tech-32",
+    'tech-32',
     defaultPhoto,
-    "Levi",
-    "Коротка історія про себе...",
-    "Професійний досвід або сфера діяльності...",
-    "Чому ти вирішив(-ла) стати Fullstack-розробником(-цею)...",
-    "Мета, якої хочеш досягти під час навчання...",
-    "Твоя суперсила або сильна сторона...",
-    "Чим можеш бути корисним(-ною) іншим студентам...",
-    "Де бачиш себе після навчання...",
-    "https://github.com/",
+    'Levi',
+    'Коротка історія про себе...',
+    'Професійний досвід або сфера діяльності...',
+    'Чому ти вирішив(-ла) стати Fullstack-розробником(-цею)...',
+    'Мета, якої хочеш досягти під час навчання...',
+    'Твоя суперсила або сильна сторона...',
+    'Чим можеш бути корисним(-ною) іншим студентам...',
+    'Де бачиш себе після навчання...',
+    'https://github.com/',
   ),
   createMember(
-    "tech-46",
+    'tech-46',
     zoryxPhoto,
-    "Zoryana Bolgarina",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/ZoryanaB",
+    'Zoryana Bolgarina',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/ZoryanaB',
   ),
   createMember(
-    "tech-75",
+    'tech-75',
     defaultPhoto,
-    "Artem Lisnytskyi",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Artem Lisnytskyi',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "design-44",
+    'design-44',
     sofiaPhoto,
-    "Sofiia Kryvoruchko",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Sofiia Kryvoruchko',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "design-68",
+    'design-68',
     olgaPhoto,
-    "Olga Demydovych",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Olga Demydovych',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "sales-64",
+    'sales-64',
     defaultPhoto,
-    "roman.senyk.2005",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'roman.senyk.2005',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "marketing-14",
+    'marketing-14',
     antonPhoto,
-    "Anton Fedorets",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Anton Fedorets',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "marketing-33",
+    'marketing-33',
     defaultPhoto,
-    "Kirill Parhatskiy",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Kirill Parhatskiy',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "content-29",
+    'content-29',
     vasiaPhoto,
-    "Vasia Kondruk",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Vasia Kondruk',
+    'I have a background in finance. I love everything related to math. I love traveling and having a good time. My hobbies are volleyball and football.',
+    'I have a degree in finance and credit, previously worked at a bank, and currently work as an international long-haul truck driver.',
+    'I want to switch to a career where I can keep growing continuously, work on interesting tasks, and have stable long-term prospects. Fullstack appeals to me because I will be able to build a product on my own from idea to finished result and see both the interface and what happens "under the hood."',
+    'To master the full development cycle, build several personal projects for my portfolio before graduating, and prepare for my first job in IT.',
+    'Perseverance and discipline. Working as a long-haul truck driver has trained me to stay focused, meet deadlines, and not give up when things get tough.',
+    'I am always happy to help with anything I have already gone through myself, to the best of my ability.',
+    'I want to work as a developer at a great company with a strong team and room to grow.',
+    'https://github.com/V-Kondruk/',
   ),
   createMember(
-    "content-61",
+    'content-61',
     anastasiaPhoto,
-    "Anastasia Karakushan",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Anastasia Karakushan',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "growth-81",
+    'growth-81',
     defaultPhoto,
-    "Ivan Rudyk",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    'Ivan Rudyk',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
   createMember(
-    "growth-54",
+    'growth-54',
     defaultPhoto,
-    "@deolikan",
-    "...", "...", "...", "...", "...", "...", "...",
-    "https://github.com/",
+    '@deolikan',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    '...',
+    'https://github.com/',
   ),
 ];
 
@@ -204,117 +264,117 @@ const allMembers: MemberProfile[] = [
 
 const translations: Record<Language, Translations> = {
   en: {
-    title: "Our Team",
-    teamIdentityTitle: "THE SUM OF OUR PARTS",
+    title: 'Our Team',
+    teamIdentityTitle: 'THE SUM OF OUR PARTS',
     teamIdentityDescription:
-      "We have doctors who know how to diagnose problems; engineers who look for practical solutions; finance specialists who are good with numbers; designers who see beauty in the details; QA enthusiasts who hunt for bugs; entrepreneurs who think in terms of products; and a psychotherapist who will help the team stay sane when nothing compiles.",
-    galleryLabel: "Team members gallery",
-    valuesLabel: "Our team values",
+      'We have doctors who know how to diagnose problems; engineers who look for practical solutions; finance specialists who are good with numbers; designers who see beauty in the details; QA enthusiasts who hunt for bugs; entrepreneurs who think in terms of products; and a psychotherapist who will help the team stay sane when nothing compiles.',
+    galleryLabel: 'Team members gallery',
+    valuesLabel: 'Our team values',
 
     profileFields: {
-      about: "A STORY IN PROGRESS",
-      experience: "EXPERIENCE & TECH TOOLKIT",
-      fullstack: "FROM CURIOSITY TO FULLSTACK CODE",
-      goals: "MILESTONES IN THE MAKING",
-      superpower: "THE X-FACTOR",
-      helpful: "THE VALUE I BRING",
-      future: "BEYOND THE FINISH LINE",
+      about: 'A STORY IN PROGRESS',
+      experience: 'EXPERIENCE & TECH TOOLKIT',
+      fullstack: 'FROM CURIOSITY TO FULLSTACK CODE',
+      goals: 'MILESTONES IN THE MAKING',
+      superpower: 'THE X-FACTOR',
+      helpful: 'THE VALUE I BRING',
+      future: 'BEYOND THE FINISH LINE',
     },
 
-    previousMember: "Previous team member",
-    nextMember: "Next team member",
-    closeProfile: "Close profile",
-    memberNavigation: "Team member navigation",
+    previousMember: 'Previous team member',
+    nextMember: 'Next team member',
+    closeProfile: 'Close profile',
+    memberNavigation: 'Team member navigation',
     goToProfile: "Go to {name}'s profile",
-    exploreTeam: "Explore our team",
-    viewProfile: "View {name} profile",
+    exploreTeam: 'Explore our team',
+    viewProfile: 'View {name} profile',
 
     highlights: [
       {
         icon: ShieldCheck,
-        title: "STRENGTH IN DIVERSITY",
+        title: 'STRENGTH IN DIVERSITY',
         description:
-          "From healthcare and technology to business and creative fields, we bring different perspectives but share the same commitment: doing things right.",
-        keywords: "ACCOUNTABILITY · ADAPTABILITY · PROBLEM-SOLVING",
+          'From healthcare and technology to business and creative fields, we bring different perspectives but share the same commitment: doing things right.',
+        keywords: 'ACCOUNTABILITY · ADAPTABILITY · PROBLEM-SOLVING',
       },
       {
         icon: Target,
-        title: "UNITED BY PURPOSE",
+        title: 'UNITED BY PURPOSE',
         description:
-          "Different starting points, one direction: mastering new technologies, exploring unfamiliar challenges, building real products, and turning ambitious ideas into reality.",
-        keywords: "LEARNING · AMBITION · PROGRESS",
+          'Different starting points, one direction: mastering new technologies, exploring unfamiliar challenges, building real products, and turning ambitious ideas into reality.',
+        keywords: 'LEARNING · AMBITION · PROGRESS',
       },
       {
         icon: HeartHandshake,
-        title: "BETTER THROUGH COLLABORATION",
+        title: 'BETTER THROUGH COLLABORATION',
         description:
-          "We share knowledge, ask questions, exchange feedback, learn from mistakes, and help each other overcome challenges. We believe progress comes from staying curious, being open to new ideas, and growing together.",
-        keywords: "OPENNESS · FEEDBACK · MUTUAL SUPPORT",
+          'We share knowledge, ask questions, exchange feedback, learn from mistakes, and help each other overcome challenges. We believe progress comes from staying curious, being open to new ideas, and growing together.',
+        keywords: 'OPENNESS · FEEDBACK · MUTUAL SUPPORT',
       },
       {
         icon: Sparkles,
-        title: "UNCOMMON BY NATURE",
+        title: 'UNCOMMON BY NATURE',
         description:
           "Doctors, engineers, designers, finance specialists, entrepreneurs, creatives, and problem-solvers — people with different careers, experiences, and ways of thinking, brought together by a shared interest in technology. We don't all think alike, and that's exactly what makes us stand out.",
-        keywords: "DIVERSITY · PERSPECTIVES · INNOVATION",
+        keywords: 'DIVERSITY · PERSPECTIVES · INNOVATION',
       },
     ],
   },
 
   ua: {
-    title: "Наша команда",
-    teamIdentityTitle: "СИЛА НАШОЇ ЄДНОСТІ",
+    title: 'Наша команда',
+    teamIdentityTitle: 'СИЛА НАШОЇ ЄДНОСТІ',
     teamIdentityDescription:
-      "У нашій команді є медики, які вміють діагностувати проблеми; інженери, які шукають практичні рішення; фінансисти, які дружать із цифрами; дизайнери, які помічають красу в деталях; QA-ентузіасти, які полюють на баги; підприємці, які мислять продуктами; та психотерапевт, який допоможе команді не зійти з розуму, коли нічого не компілюється.",
-    galleryLabel: "Галерея учасників команди",
-    valuesLabel: "Наші командні цінності",
+      'У нашій команді є медики, які вміють діагностувати проблеми; інженери, які шукають практичні рішення; фінансисти, які дружать із цифрами; дизайнери, які помічають красу в деталях; QA-ентузіасти, які полюють на баги; підприємці, які мислять продуктами; та психотерапевт, який допоможе команді не зійти з розуму, коли нічого не компілюється.',
+    galleryLabel: 'Галерея учасників команди',
+    valuesLabel: 'Наші командні цінності',
 
     profileFields: {
-      about: "ІСТОРІЯ, ЯКА ТРИВАЄ",
-      experience: "ДОСВІД ТА ТЕХНОЛОГІЇ",
-      fullstack: "ВІД ЦІКАВОСТІ ДО FULLSTACK-КОДУ",
-      goals: "ЦІЛІ ТА НАСТУПНІ КРОКИ",
-      superpower: "МОЯ СУПЕРСИЛА",
-      helpful: "ЧИМ Я МОЖУ БУТИ КОРИСНИМ(-ОЮ)",
-      future: "ЩО ЧЕКАЄ ПОПЕРЕДУ",
+      about: 'ІСТОРІЯ, ЯКА ТРИВАЄ',
+      experience: 'ДОСВІД ТА ТЕХНОЛОГІЇ',
+      fullstack: 'ВІД ЦІКАВОСТІ ДО FULLSTACK-КОДУ',
+      goals: 'ЦІЛІ ТА НАСТУПНІ КРОКИ',
+      superpower: 'МОЯ СУПЕРСИЛА',
+      helpful: 'ЧИМ Я МОЖУ БУТИ КОРИСНИМ(-ОЮ)',
+      future: 'ЩО ЧЕКАЄ ПОПЕРЕДУ',
     },
 
-    previousMember: "Попередній учасник команди",
-    nextMember: "Наступний учасник команди",
-    closeProfile: "Закрити профіль",
-    memberNavigation: "Навігація між учасниками команди",
-    goToProfile: "Перейти до профілю {name}",
-    exploreTeam: "Познайомитися з командою",
-    viewProfile: "Переглянути профіль {name}",
+    previousMember: 'Попередній учасник команди',
+    nextMember: 'Наступний учасник команди',
+    closeProfile: 'Закрити профіль',
+    memberNavigation: 'Навігація між учасниками команди',
+    goToProfile: 'Перейти до профілю {name}',
+    exploreTeam: 'Познайомитися з командою',
+    viewProfile: 'Переглянути профіль {name}',
 
     highlights: [
       {
         icon: ShieldCheck,
-        title: "СИЛА РІЗНОМАНІТТЯ",
+        title: 'СИЛА РІЗНОМАНІТТЯ',
         description:
           "Від медицини й технологій до бізнесу та творчих професій — ми маємо різний досвід і погляди, але нас об'єднує спільний принцип: робити свою справу якісно.",
-        keywords: "ВІДПОВІДАЛЬНІСТЬ · ГНУЧКІСТЬ · РІШЕННЯ",
+        keywords: 'ВІДПОВІДАЛЬНІСТЬ · ГНУЧКІСТЬ · РІШЕННЯ',
       },
       {
         icon: Target,
-        title: "СПІЛЬНА МЕТА",
+        title: 'СПІЛЬНА МЕТА',
         description:
-          "У кожного своя точка старту, але напрям один: опановувати нові технології, досліджувати незнайомі виклики, створювати справжні продукти та втілювати амбітні ідеї в життя.",
-        keywords: "НАВЧАННЯ · АМБІЦІЇ · РОЗВИТОК",
+          'У кожного своя точка старту, але напрям один: опановувати нові технології, досліджувати незнайомі виклики, створювати справжні продукти та втілювати амбітні ідеї в життя.',
+        keywords: 'НАВЧАННЯ · АМБІЦІЇ · РОЗВИТОК',
       },
       {
         icon: HeartHandshake,
-        title: "СИЛА СПІВПРАЦІ",
+        title: 'СИЛА СПІВПРАЦІ',
         description:
-          "Ми ділимося знаннями, ставимо запитання, обмінюємося відгуками, вчимося на помилках і допомагаємо долати труднощі. Віримо, що справжній прогрес починається з допитливості, відкритості до нового та спільного розвитку.",
+          'Ми ділимося знаннями, ставимо запитання, обмінюємося відгуками, вчимося на помилках і допомагаємо долати труднощі. Віримо, що справжній прогрес починається з допитливості, відкритості до нового та спільного розвитку.',
         keywords: "ВІДКРИТІСТЬ · ЗВОРОТНИЙ ЗВ'ЯЗОК · ПІДТРИМКА",
       },
       {
         icon: Sparkles,
-        title: "НЕЗВИЧАЙНІ ЗА ПРИРОДОЮ",
+        title: 'НЕЗВИЧАЙНІ ЗА ПРИРОДОЮ',
         description:
-          "Медики, інженери, дизайнери, фінансисти, підприємці, творчі особистості та люди, які вміють знаходити рішення, — з різними професіями, досвідом і поглядами на світ, але зі спільним інтересом до технологій. Ми не мислимо однаково — і саме це робить нас особливими.",
-        keywords: "РІЗНОМАНІТТЯ · ПОГЛЯДИ · ІННОВАЦІЇ",
+          'Медики, інженери, дизайнери, фінансисти, підприємці, творчі особистості та люди, які вміють знаходити рішення, — з різними професіями, досвідом і поглядами на світ, але зі спільним інтересом до технологій. Ми не мислимо однаково — і саме це робить нас особливими.',
+        keywords: 'РІЗНОМАНІТТЯ · ПОГЛЯДИ · ІННОВАЦІЇ',
       },
     ],
   },
@@ -339,13 +399,7 @@ const GithubIcon = () => (
 // 6. PROFILE FIELD
 // ============================================
 
-const ProfileField = ({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) => (
+const ProfileField = ({ label, value }: { label: string; value: string }) => (
   <div className="min-w-0">
     <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">
       {label}
@@ -375,20 +429,22 @@ const LanguageSwitcher = ({
     "
     aria-label="Language selection"
   >
-    <div className="
+    <div
+      className="
       flex items-center gap-1
       rounded-full border border-white/15
       bg-white/10 p-1
       shadow-lg backdrop-blur-md
-    ">
-      {(["en", "ua"] as const).map((lang) => (
+    "
+    >
+      {(['en', 'ua'] as const).map((lang) => (
         <button
           key={lang}
           type="button"
           onClick={() => onChange(lang)}
           aria-pressed={language === lang}
           aria-label={
-            lang === "en" ? "Switch to English" : "Переключити українською"
+            lang === 'en' ? 'Switch to English' : 'Переключити українською'
           }
           className={`
             min-w-[38px] rounded-full
@@ -401,8 +457,8 @@ const LanguageSwitcher = ({
             focus-visible:ring-[#f1d52b]
             ${
               language === lang
-                ? "bg-[#f1d52b] text-[#30263d] shadow-sm"
-                : "text-white/75 hover:bg-white/10 hover:text-white"
+                ? 'bg-[#f1d52b] text-[#30263d] shadow-sm'
+                : 'text-white/75 hover:bg-white/10 hover:text-white'
             }
           `}
         >
@@ -417,13 +473,8 @@ const LanguageSwitcher = ({
 // 8. TEAM IDENTITY SECTION
 // ============================================
 
-const TeamIdentity = ({
-  language,
-}: {
-  language: Language;
-}) => {
-  const [activeHighlight, setActiveHighlight] =
-    useState<number | null>(null);
+const TeamIdentity = ({ language }: { language: Language }) => {
+  const [activeHighlight, setActiveHighlight] = useState<number | null>(null);
 
   const t = translations[language];
 
@@ -521,8 +572,8 @@ const TeamIdentity = ({
                   transition-all duration-300
                   ${
                     isActive
-                      ? "scale-110 bg-[#f1d52b] text-[#30263d] shadow-[0_0_25px_rgba(241,213,43,0.35)]"
-                      : "bg-white/[0.07] text-[#f1d52b] group-hover:bg-white/10"
+                      ? 'scale-110 bg-[#f1d52b] text-[#30263d] shadow-[0_0_25px_rgba(241,213,43,0.35)]'
+                      : 'bg-white/[0.07] text-[#f1d52b] group-hover:bg-white/10'
                   }
                 `}
               >
@@ -530,7 +581,7 @@ const TeamIdentity = ({
                   className={`
                     h-7 w-7
                     transition-transform duration-300
-                    ${isActive ? "rotate-3 scale-110" : ""}
+                    ${isActive ? 'rotate-3 scale-110' : ''}
                   `}
                   strokeWidth={1.7}
                   aria-hidden="true"
@@ -558,8 +609,8 @@ const TeamIdentity = ({
                   transition-all duration-300
                   ${
                     isActive
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-2 opacity-0"
+                      ? 'translate-y-0 opacity-100'
+                      : 'translate-y-2 opacity-0'
                   }
                 `}
                 aria-hidden={!isActive}
@@ -574,7 +625,7 @@ const TeamIdentity = ({
                   leading-relaxed tracking-[0.10em]
                   text-[#d8d1dc]
                   transition-opacity duration-300
-                  ${isActive ? "opacity-100" : "opacity-0"}
+                  ${isActive ? 'opacity-100' : 'opacity-0'}
                 `}
                 aria-hidden={!isActive}
               >
@@ -593,10 +644,9 @@ const TeamIdentity = ({
 // ============================================
 
 const TeamPage = () => {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>('en');
 
-  const [activeMember, setActiveMember] =
-    useState<MemberProfile | null>(null);
+  const [activeMember, setActiveMember] = useState<MemberProfile | null>(null);
 
   const previousFocusRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -608,9 +658,7 @@ const TeamPage = () => {
   const isModalOpen = activeMember !== null;
 
   const activeIndex = activeMember
-    ? allMembers.findIndex(
-        (member) => member.id === activeMember.id,
-      )
+    ? allMembers.findIndex((member) => member.id === activeMember.id)
     : -1;
 
   // ============================================
@@ -618,7 +666,7 @@ const TeamPage = () => {
   // ============================================
 
   const navigateProfile = useCallback(
-    (direction: "previous" | "next") => {
+    (direction: 'previous' | 'next') => {
       setActiveMember((current) => {
         if (!current) return null;
 
@@ -627,7 +675,7 @@ const TeamPage = () => {
         );
 
         const nextIndex =
-          direction === "next"
+          direction === 'next'
             ? (index + 1) % totalMembers
             : (index - 1 + totalMembers) % totalMembers;
 
@@ -650,30 +698,30 @@ const TeamPage = () => {
 
     const previousOverflow = document.body.style.overflow;
 
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         closeProfile();
       }
 
-      if (event.key === "ArrowRight") {
+      if (event.key === 'ArrowRight') {
         event.preventDefault();
-        navigateProfile("next");
+        navigateProfile('next');
       }
 
-      if (event.key === "ArrowLeft") {
+      if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        navigateProfile("previous");
+        navigateProfile('previous');
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isModalOpen, closeProfile, navigateProfile]);
 
@@ -715,10 +763,7 @@ const TeamPage = () => {
       >
         {/* LANGUAGE SWITCHER */}
 
-        <LanguageSwitcher
-          language={language}
-          onChange={setLanguage}
-        />
+        <LanguageSwitcher language={language} onChange={setLanguage} />
 
         {/* PAGE TITLE */}
 
@@ -765,18 +810,13 @@ const TeamPage = () => {
               <button
                 key={member.id}
                 type="button"
-                aria-label={t.viewProfile.replace(
-                  "{name}",
-                  member.name,
-                )}
+                aria-label={t.viewProfile.replace('{name}', member.name)}
                 onClick={(event) => {
                   previousFocusRef.current = event.currentTarget;
                   setActiveMember(member);
                 }}
                 style={{
-                  transform: `translateY(${
-                    index % 2 === 0 ? "-8px" : "8px"
-                  })`,
+                  transform: `translateY(${index % 2 === 0 ? '-8px' : '8px'})`,
                 }}
                 className="
                   group relative z-0
@@ -870,7 +910,7 @@ const TeamPage = () => {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => navigateProfile("previous")}
+                  onClick={() => navigateProfile('previous')}
                   aria-label={t.previousMember}
                   className="
                     flex h-10 w-10 items-center justify-center
@@ -886,7 +926,7 @@ const TeamPage = () => {
 
                 <button
                   type="button"
-                  onClick={() => navigateProfile("next")}
+                  onClick={() => navigateProfile('next')}
                   aria-label={t.nextMember}
                   className="
                     flex h-10 w-10 items-center justify-center
@@ -910,9 +950,9 @@ const TeamPage = () => {
                 "
                 aria-live="polite"
               >
-                {String(activeIndex + 1).padStart(2, "0")}
-                {" / "}
-                {String(totalMembers).padStart(2, "0")}
+                {String(activeIndex + 1).padStart(2, '0')}
+                {' / '}
+                {String(totalMembers).padStart(2, '0')}
               </span>
 
               <button
@@ -996,17 +1036,8 @@ const TeamPage = () => {
               >
                 {(
                   [
-                    [
-                      "about",
-                      "experience",
-                      "fullstack",
-                      "goals",
-                    ],
-                    [
-                      "superpower",
-                      "helpful",
-                      "future",
-                    ],
+                    ['about', 'experience', 'fullstack', 'goals'],
+                    ['superpower', 'helpful', 'future'],
                   ] as ProfileFieldKey[][]
                 ).map((column, columnIndex) => (
                   <div
@@ -1053,13 +1084,8 @@ const TeamPage = () => {
                     key={member.id}
                     type="button"
                     onClick={() => setActiveMember(member)}
-                    aria-label={t.goToProfile.replace(
-                      "{name}",
-                      member.name,
-                    )}
-                    aria-current={
-                      activeIndex === index ? "step" : undefined
-                    }
+                    aria-label={t.goToProfile.replace('{name}', member.name)}
+                    aria-current={activeIndex === index ? 'step' : undefined}
                     title={member.name}
                     className={`
                       h-2 rounded-full
@@ -1070,17 +1096,15 @@ const TeamPage = () => {
                       focus-visible:ring-offset-2
                       ${
                         activeIndex === index
-                          ? "w-6 bg-[#000000]"
-                          : "w-2 bg-gray-300 hover:bg-[#424242]"
+                          ? 'w-6 bg-[#000000]'
+                          : 'w-2 bg-gray-300 hover:bg-[#424242]'
                       }
                     `}
                   />
                 ))}
               </div>
 
-              <p className="mt-3 text-[10px] text-gray-400">
-                {t.exploreTeam}
-              </p>
+              <p className="mt-3 text-[10px] text-gray-400">{t.exploreTeam}</p>
             </div>
           </div>
         </div>

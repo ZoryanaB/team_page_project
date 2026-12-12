@@ -1,5 +1,3 @@
-import type { Language } from "../types/team.ts";
-
 type Language = "en" | "ua";
 
 type AIAcknowledgmentProps = {

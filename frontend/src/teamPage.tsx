@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ShieldCheck, Target, HeartHandshake, Sparkles } from 'lucide-react';
@@ -9,6 +10,8 @@ import anastasiaPhoto from './images/anastasia.png';
 import antonPhoto from './images/anton.png';
 import olgaPhoto from './images/olga.png';
 import vasiaPhoto from './images/vasia.png';
+import ivanPhoto from './images/ivan.png';
+import artemPhoto from './images/artem.png';
 
 import AIAcknowledgment from './components/AIAcknowledgment';
 
@@ -18,18 +21,9 @@ import AIAcknowledgment from './components/AIAcknowledgment';
 
 type Language = 'en' | 'ua';
 
-type MemberProfile = {
-  id: string;
-  photo: string;
-  name: string;
-  about: string;
-  experience: string;
-  fullstack: string;
-  goals: string;
-  superpower: string;
-  helpful: string;
-  future: string;
-  github: string;
+type LocalizedText = {
+  en: string;
+  ua: string;
 };
 
 type ProfileFieldKey =
@@ -40,6 +34,20 @@ type ProfileFieldKey =
   | 'superpower'
   | 'helpful'
   | 'future';
+
+type MemberProfile = {
+  id: string;
+  photo: string;
+  name: string;
+  about: LocalizedText;
+  experience: LocalizedText;
+  fullstack: LocalizedText;
+  goals: LocalizedText;
+  superpower: LocalizedText;
+  helpful: LocalizedText;
+  future: LocalizedText;
+  github: string;
+};
 
 type TeamHighlight = {
   title: string;
@@ -70,19 +78,18 @@ type Translations = {
 // ============================================
 
 const createMember = (
-  id: string,
   photo: string,
   name: string,
-  about: string,
-  experience: string,
-  fullstack: string,
-  goals: string,
-  superpower: string,
-  helpful: string,
-  future: string,
+  about: LocalizedText,
+  experience: LocalizedText,
+  fullstack: LocalizedText,
+  goals: LocalizedText,
+  superpower: LocalizedText,
+  helpful: LocalizedText,
+  future: LocalizedText,
   github: string,
 ): MemberProfile => ({
-  id,
+  id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
   photo,
   name,
   about,
@@ -96,170 +103,422 @@ const createMember = (
 });
 
 // ============================================
-// 3. TEAM DATA
+// 4. TEAM DATA
 // ============================================
 
 const allMembers: MemberProfile[] = [
+
   createMember(
-    'tech-32',
     defaultPhoto,
     'Levi',
-    'Коротка історія про себе...',
-    'Професійний досвід або сфера діяльності...',
-    'Чому ти вирішив(-ла) стати Fullstack-розробником(-цею)...',
-    'Мета, якої хочеш досягти під час навчання...',
-    'Твоя суперсила або сильна сторона...',
-    'Чим можеш бути корисним(-ною) іншим студентам...',
-    'Де бачиш себе після навчання...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'tech-46',
     zoryxPhoto,
-    "Zoryana Bolgarina",
-    "I am a lone wolf who enjoys spending time with my Border Collie.", 
-    "Medicine, research, and publications. I am working on developing my product.", 
-    "I want to learn coding so I can bring my ideas to life. I have some previous experience in web development, which sparked my interest and motivated me to explore it further. I am also attracted by the flexibility of remote work, which could allow me to work from anywhere without being physically based in a country.", 
-    "To secure a job in full-stack development during the training or shortly after completing it, gain practical experience, and eventually relocate to Canada or the UK.", 
-    "Ability to quickly learn new information and apply knowledge in practice. English proficiency at B2 level or above.", 
-    "I am learning manual and automated testing, so I can contribute to testing shared projects, checking functionality, verifying locator stability, and providing recommendations for improving code quality.",
-    "Living in England or Canada, pursuing my dreams, continuing to grow professionally, and travelling with my Border Collie.",
-    "https://github.com/ZoryanaB",
+    'Zoryana Bolgarina',
+    {
+      en: 'I am a lone wolf who enjoys spending time with my Border Collie.',
+      ua: 'Я — одинак за характером, який любить проводити час зі своїм бордер-коллі.',
+    },
+    {
+      en: 'Medicine, research, and publications. I am working on developing my product.',
+      ua: 'Медицина, наукові дослідження та публікації. Працюю над розробкою власного продукту.',
+    },
+    {
+      en: 'I want to learn coding so I can bring my ideas to life. I have some previous experience in web development, which sparked my interest and motivated me to explore it further. I am also attracted by the flexibility of remote work, which could allow me to work from anywhere without being physically based in a country.',
+      ua: 'Хочу навчитися програмувати, щоб втілювати власні ідеї в життя. Маю попередній досвід у веброзробці, який зацікавив мене та мотивував розвиватися в цьому напрямі. Також мене приваблює гнучкість віддаленої роботи, адже вона дає змогу працювати з будь-якої точки світу, не прив’язуючись до конкретної країни.',
+    },
+    {
+      en: 'To secure a job in full-stack development during the training or shortly after completing it, gain practical experience, and eventually relocate to Canada or the UK.',
+      ua: 'Знайти роботу у сфері Fullstack-розробки під час навчання або невдовзі після його завершення, здобути практичний досвід і в перспективі переїхати до Канади або Великої Британії.',
+    },
+    {
+      en: 'Ability to quickly learn new information and apply knowledge in practice. English proficiency at B2 level or above.',
+      ua: 'Здатність швидко засвоювати нову інформацію та застосовувати знання на практиці. Рівень володіння англійською мовою — B2 або вище.',
+    },
+    {
+      en: 'I am learning manual and automated testing, so I can contribute to testing shared projects, checking functionality, verifying locator stability, and providing recommendations for improving code quality.',
+      ua: 'Вивчаю мануальне й автоматизоване тестування, тому можу долучатися до тестування спільних проєктів, перевіряти функціональність, стабільність локаторів і надавати рекомендації щодо покращення якості коду.',
+    },
+    {
+      en: 'Living in England or Canada, pursuing my dreams, continuing to grow professionally, and travelling with my Border Collie.',
+      ua: 'Живу в Англії або Канаді, реалізовую власні мрії, продовжую професійно розвиватися та подорожую зі своїм бордер-коллі.',
+    },
+    'https://github.com/ZoryanaB',
   ),
+
   createMember(
-    'tech-75',
-    defaultPhoto,
+    artemPhoto,
     'Artem Lisnytskyi',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'design-44',
     sofiaPhoto,
     'Sofiia Kryvoruchko',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'design-68',
     olgaPhoto,
     'Olga Demydovych',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'sales-64',
     defaultPhoto,
     'roman.senyk.2005',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'marketing-14',
     antonPhoto,
     'Anton Fedorets',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'marketing-33',
     defaultPhoto,
     'Kirill Parhatskiy',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'content-29',
     vasiaPhoto,
     'Vasia Kondruk',
-    'I have a background in finance. I love everything related to math. I love traveling and having a good time. My hobbies are volleyball and football.',
-    'I have a degree in finance and credit, previously worked at a bank, and currently work as an international long-haul truck driver.',
-    'I want to switch to a career where I can keep growing continuously, work on interesting tasks, and have stable long-term prospects. Fullstack appeals to me because I will be able to build a product on my own from idea to finished result and see both the interface and what happens "under the hood."',
-    'To master the full development cycle, build several personal projects for my portfolio before graduating, and prepare for my first job in IT.',
-    'Perseverance and discipline. Working as a long-haul truck driver has trained me to stay focused, meet deadlines, and not give up when things get tough.',
-    'I am always happy to help with anything I have already gone through myself, to the best of my ability.',
-    'I want to work as a developer at a great company with a strong team and room to grow.',
+    {
+      en: 'I have a background in finance. I love everything related to math. I love traveling and having a good time. My hobbies are volleyball and football.',
+      ua: 'Маю фінансову освіту. Люблю все, що пов’язане з математикою. Подобається подорожувати та добре проводити час. Серед моїх захоплень — волейбол і футбол.',
+    },
+    {
+      en: 'I have a degree in finance and credit, previously worked at a bank, and currently work as an international long-haul truck driver.',
+      ua: 'Маю диплом за спеціальністю «Фінанси і кредит», раніше працював у банку, а зараз працюю міжнародним далекобійником.',
+    },
+    {
+      en: 'I want to switch to a career where I can keep growing continuously, work on interesting tasks, and have stable long-term prospects. Fullstack appeals to me because I will be able to build a product on my own from idea to finished result and see both the interface and what happens "under the hood."',
+      ua: 'Хочу перейти у сферу, де зможу постійно розвиватися, працювати над цікавими завданнями та мати стабільні довгострокові перспективи. Fullstack приваблює мене можливістю самостійно створювати продукт від ідеї до готового результату, розуміючи як роботу інтерфейсу, так і те, що відбувається «під капотом».',
+    },
+    {
+      en: 'To master the full development cycle, build several personal projects for my portfolio before graduating, and prepare for my first job in IT.',
+      ua: 'Опановувати повний цикл розробки, створити кілька власних проєктів для портфоліо ще до завершення навчання та підготуватися до першої роботи в IT.',
+    },
+    {
+      en: 'Perseverance and discipline. Working as a long-haul truck driver has trained me to stay focused, meet deadlines, and not give up when things get tough.',
+      ua: 'Наполегливість і дисципліна. Робота далекобійником навчила мене зберігати концентрацію, дотримуватися термінів і не здаватися, коли виникають труднощі.',
+    },
+    {
+      en: 'I am always happy to help with anything I have already gone through myself, to the best of my ability.',
+      ua: 'Завжди радий допомогти з усім, із чим уже мав справу сам, у межах своїх можливостей.',
+    },
+    {
+      en: 'I want to work as a developer at a great company with a strong team and room to grow.',
+      ua: 'Хочу працювати розробником у чудовій компанії з сильною командою та можливостями для професійного розвитку.',
+    },
     'https://github.com/V-Kondruk/',
   ),
+
   createMember(
-    'content-61',
     anastasiaPhoto,
     'Anastasia Karakushan',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'growth-81',
-    defaultPhoto,
+    ivanPhoto,
     'Ivan Rudyk',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
+
   createMember(
-    'growth-54',
     defaultPhoto,
     '@deolikan',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
-    '...',
+    {
+      en: 'A short story about me...',
+      ua: 'Коротка історія про себе...',
+    },
+    {
+      en: 'Professional experience or field of activity...',
+      ua: 'Професійний досвід або сфера діяльності...',
+    },
+    {
+      en: 'Why I decided to become a Fullstack Developer...',
+      ua: 'Чому я вирішив стати Fullstack-розробником...',
+    },
+    {
+      en: 'My learning goals...',
+      ua: 'Мої цілі під час навчання...',
+    },
+    {
+      en: 'My superpower or greatest strength...',
+      ua: 'Моя суперсила або найсильніша сторона...',
+    },
+    {
+      en: 'How I can help other students...',
+      ua: 'Чим можу бути корисним іншим студентам...',
+    },
+    {
+      en: 'Where I see myself after graduation...',
+      ua: 'Де бачу себе після завершення навчання...',
+    },
     'https://github.com/',
   ),
 ];
 
 // ============================================
-// 4. TRANSLATIONS
+// 5. TRANSLATIONS
 // ============================================
 
 const translations: Record<Language, Translations> = {
@@ -366,7 +625,7 @@ const translations: Record<Language, Translations> = {
         icon: HeartHandshake,
         title: 'СИЛА СПІВПРАЦІ',
         description:
-          'Ми ділимося знаннями, ставимо запитання, обмінюємося відгуками, вчимося на помилках і допомагаємо долати труднощі. Віримо, що справжній прогрес починається з допитливості, відкритості до нового та спільного розвитку.',
+          "Ми ділимося знаннями, ставимо запитання, обмінюємося відгуками, вчимося на помилках і допомагаємо долати труднощі. Віримо, що справжній прогрес починається з допитливості, відкритості до нового та спільного розвитку.",
         keywords: "ВІДКРИТІСТЬ · ЗВОРОТНИЙ ЗВ'ЯЗОК · ПІДТРИМКА",
       },
       {
@@ -381,7 +640,7 @@ const translations: Record<Language, Translations> = {
 };
 
 // ============================================
-// 5. SOCIAL ICONS
+// 6. SOCIAL ICON
 // ============================================
 
 const GithubIcon = () => (
@@ -396,23 +655,35 @@ const GithubIcon = () => (
 );
 
 // ============================================
-// 6. PROFILE FIELD
+// 7. PROFILE FIELD
 // ============================================
 
-const ProfileField = ({ label, value }: { label: string; value: string }) => (
-  <div className="min-w-0">
-    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">
-      {label}
-    </p>
+const ProfileField = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}) => {
+  const hasContent = value.trim() !== '' && value.trim() !== '...';
 
-    <p className="mt-2 break-words text-sm font-medium leading-relaxed text-[#29232f]">
-      {value}
-    </p>
-  </div>
-);
+  return (
+    <div className="min-w-0">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">
+        {label}
+      </p>
+
+      {hasContent && (
+        <p className="mt-2 break-words text-sm font-medium leading-relaxed text-[#29232f]">
+          {value}
+        </p>
+      )}
+    </div>
+  );
+};
 
 // ============================================
-// 7. LANGUAGE SWITCHER
+// 8. LANGUAGE SWITCHER
 // ============================================
 
 const LanguageSwitcher = ({
@@ -423,20 +694,10 @@ const LanguageSwitcher = ({
   onChange: (language: Language) => void;
 }) => (
   <div
-    className="
-      absolute right-4 top-4 z-50
-      sm:right-6 sm:top-6
-    "
+    className="absolute right-4 top-4 z-50 sm:right-6 sm:top-6"
     aria-label="Language selection"
   >
-    <div
-      className="
-      flex items-center gap-1
-      rounded-full border border-white/15
-      bg-white/10 p-1
-      shadow-lg backdrop-blur-md
-    "
-    >
+    <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1 shadow-lg backdrop-blur-md">
       {(['en', 'ua'] as const).map((lang) => (
         <button
           key={lang}
@@ -447,13 +708,10 @@ const LanguageSwitcher = ({
             lang === 'en' ? 'Switch to English' : 'Переключити українською'
           }
           className={`
-            min-w-[38px] rounded-full
-            px-3 py-1.5
-            text-[11px] font-bold uppercase
-            tracking-wider
+            min-w-[38px] rounded-full px-3 py-1.5
+            text-[11px] font-bold uppercase tracking-wider
             transition-all duration-200
-            focus:outline-none
-            focus-visible:ring-2
+            focus:outline-none focus-visible:ring-2
             focus-visible:ring-[#f1d52b]
             ${
               language === lang
@@ -470,7 +728,7 @@ const LanguageSwitcher = ({
 );
 
 // ============================================
-// 8. TEAM IDENTITY SECTION
+// 9. TEAM IDENTITY SECTION
 // ============================================
 
 const TeamIdentity = ({ language }: { language: Language }) => {
@@ -480,12 +738,7 @@ const TeamIdentity = ({ language }: { language: Language }) => {
 
   return (
     <section
-      className="
-        mx-auto w-full max-w-[1450px]
-        px-3 pt-10 pb-0
-        sm:px-5 sm:pt-12
-        lg:px-6
-      "
+      className="mx-auto w-full max-w-[1450px] px-3 pb-0 pt-10 sm:px-5 sm:pt-12 lg:px-6"
       aria-labelledby="team-identity-title"
     >
       <div className="mb-8 flex w-full items-center gap-4 sm:mb-10">
@@ -493,12 +746,7 @@ const TeamIdentity = ({ language }: { language: Language }) => {
 
         <h2
           id="team-identity-title"
-          className="
-            whitespace-nowrap text-center
-            text-sm font-semibold uppercase
-            tracking-[0.2em] text-[#f1d52b]
-            sm:text-base
-          "
+          className="whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#f1d52b] sm:text-base"
         >
           {t.teamIdentityTitle}
         </h2>
@@ -507,26 +755,13 @@ const TeamIdentity = ({ language }: { language: Language }) => {
       </div>
 
       <div className="mx-auto w-full max-w-[1250px] text-center">
-        <p
-          className="
-            text-sm leading-relaxed
-            text-[#f5f0f7]
-            sm:text-base md:text-lg
-          "
-        >
+        <p className="text-sm leading-relaxed text-[#f5f0f7] sm:text-base md:text-lg">
           {t.teamIdentityDescription}
         </p>
       </div>
 
       <div
-        className="
-          mx-auto mt-10 mb-0
-          grid w-full max-w-[1400px]
-          grid-cols-2 gap-x-5 gap-y-6
-          sm:grid-cols-4 sm:gap-x-10
-          sm:gap-y-0
-          lg:gap-x-12
-        "
+        className="mx-auto mb-0 mt-10 grid w-full max-w-[1400px] grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-4 sm:gap-x-10 sm:gap-y-0 lg:gap-x-12"
         aria-label={t.valuesLabel}
       >
         {t.highlights.map((item, index) => {
@@ -535,7 +770,7 @@ const TeamIdentity = ({ language }: { language: Language }) => {
 
           return (
             <button
-              key={index}
+              key={item.title}
               type="button"
               onMouseEnter={() => setActiveHighlight(index)}
               onMouseLeave={() => setActiveHighlight(null)}
@@ -548,28 +783,12 @@ const TeamIdentity = ({ language }: { language: Language }) => {
               }
               aria-expanded={isActive}
               aria-controls={`team-value-${index}`}
-              className="
-                group flex w-full min-w-0
-                min-h-[230px] flex-col
-                items-center justify-start
-                rounded-xl px-4 py-4
-                text-center
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:bg-white/[0.05]
-                focus:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[#f1d52b]
-                sm:px-5 sm:py-5
-                lg:px-6
-              "
+              className="group flex min-h-[230px] w-full min-w-0 flex-col items-center justify-start rounded-xl px-4 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d52b] sm:px-5 sm:py-5 lg:px-6"
             >
               <span
                 className={`
-                  mb-4 flex h-14 w-14 shrink-0
-                  items-center justify-center
-                  rounded-full
-                  transition-all duration-300
+                  mb-4 flex h-14 w-14 shrink-0 items-center justify-center
+                  rounded-full transition-all duration-300
                   ${
                     isActive
                       ? 'scale-110 bg-[#f1d52b] text-[#30263d] shadow-[0_0_25px_rgba(241,213,43,0.35)]'
@@ -578,25 +797,13 @@ const TeamIdentity = ({ language }: { language: Language }) => {
                 `}
               >
                 <Icon
-                  className={`
-                    h-7 w-7
-                    transition-transform duration-300
-                    ${isActive ? 'rotate-3 scale-110' : ''}
-                  `}
+                  className={`h-7 w-7 transition-transform duration-300 ${isActive ? 'rotate-3 scale-110' : ''}`}
                   strokeWidth={1.7}
                   aria-hidden="true"
                 />
               </span>
 
-              <span
-                className="
-                  w-full break-words
-                  text-[10px] font-bold
-                  leading-relaxed tracking-[0.13em]
-                  text-[#f1d52b]
-                  sm:text-[11px]
-                "
-              >
+              <span className="w-full break-words text-[10px] font-bold leading-relaxed tracking-[0.13em] text-[#f1d52b] sm:text-[11px]">
                 {item.title}
               </span>
 
@@ -604,8 +811,7 @@ const TeamIdentity = ({ language }: { language: Language }) => {
                 id={`team-value-${index}`}
                 className={`
                   mt-3 block w-full max-w-[340px]
-                  text-xs leading-[1.7]
-                  text-[#f5f0f7]/90
+                  text-xs leading-[1.7] text-[#f5f0f7]/90
                   transition-all duration-300
                   ${
                     isActive
@@ -619,14 +825,7 @@ const TeamIdentity = ({ language }: { language: Language }) => {
               </span>
 
               <span
-                className={`
-                  mt-3 w-full max-w-[340px]
-                  text-[9px] font-medium
-                  leading-relaxed tracking-[0.10em]
-                  text-[#d8d1dc]
-                  transition-opacity duration-300
-                  ${isActive ? 'opacity-100' : 'opacity-0'}
-                `}
+                className={`mt-3 w-full max-w-[340px] text-[9px] font-medium leading-relaxed tracking-[0.10em] text-[#d8d1dc] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
                 aria-hidden={!isActive}
               >
                 {item.keywords}
@@ -640,12 +839,11 @@ const TeamIdentity = ({ language }: { language: Language }) => {
 };
 
 // ============================================
-// 9. TEAM PAGE
+// 10. TEAM PAGE
 // ============================================
 
 const TeamPage = () => {
   const [language, setLanguage] = useState<Language>('en');
-
   const [activeMember, setActiveMember] = useState<MemberProfile | null>(null);
 
   const previousFocusRef = useRef<HTMLButtonElement | null>(null);
@@ -658,8 +856,8 @@ const TeamPage = () => {
   const isModalOpen = activeMember !== null;
 
   const activeIndex = activeMember
-    ? allMembers.findIndex((member) => member.id === activeMember.id)
-    : -1;
+  ? allMembers.indexOf(activeMember)
+  : -1;
 
   // ============================================
   // PROFILE NAVIGATION
@@ -670,9 +868,7 @@ const TeamPage = () => {
       setActiveMember((current) => {
         if (!current) return null;
 
-        const index = allMembers.findIndex(
-          (member) => member.id === current.id,
-        );
+        const index = allMembers.indexOf(current);
 
         const nextIndex =
           direction === 'next'
@@ -750,42 +946,22 @@ const TeamPage = () => {
       {/* TEAM SECTION */}
 
       <section
-        className="
-          relative isolate
-          w-full overflow-hidden rounded-xl
-          bg-[#30263d]
-          px-4 pt-12 pb-0
-          shadow-[0_12px_32px_rgba(20,14,25,0.28)]
-          sm:px-8 sm:pt-14
-          lg:px-10 lg:pt-16
-        "
+        className="relative isolate w-full overflow-hidden rounded-xl bg-[#30263d] px-4 pb-0 pt-12 shadow-[0_12px_32px_rgba(20,14,25,0.28)] sm:px-8 sm:pt-14 lg:px-10 lg:pt-16"
         aria-labelledby="team-title"
       >
-        {/* LANGUAGE SWITCHER */}
-
         <LanguageSwitcher language={language} onChange={setLanguage} />
 
         {/* PAGE TITLE */}
 
         <h1
           id="team-title"
-          className="
-            m-0 text-center
-            text-2xl font-normal
-            tracking-wide text-[#f5f0f7]
-            sm:text-3xl lg:text-4xl
-          "
+          className="m-0 text-center text-2xl font-normal tracking-wide text-[#f5f0f7] sm:text-3xl lg:text-4xl"
         >
           {t.title}
         </h1>
 
         <div
-          className="
-            mx-auto mb-16 mt-4
-            h-[5px] w-[120px]
-            rounded-full bg-[#f1d52b]
-            sm:mb-20
-          "
+          className="mx-auto mb-16 mt-4 h-[5px] w-[120px] rounded-full bg-[#f1d52b] sm:mb-20"
           aria-hidden="true"
         />
 
@@ -795,17 +971,7 @@ const TeamPage = () => {
           className="mx-auto w-full max-w-[1600px] px-1 py-5"
           aria-label={t.galleryLabel}
         >
-          <div
-            className="
-              grid grid-cols-3
-              justify-items-center
-              gap-x-3 gap-y-8
-              sm:grid-cols-6
-              sm:gap-x-4 sm:gap-y-10
-              lg:grid-cols-12
-              lg:gap-x-3 lg:gap-y-8
-            "
-          >
+          <div className="grid grid-cols-3 justify-items-center gap-x-3 gap-y-8 sm:grid-cols-6 sm:gap-x-4 sm:gap-y-10 lg:grid-cols-12 lg:gap-x-3 lg:gap-y-8">
             {allMembers.map((member, index) => (
               <button
                 key={member.id}
@@ -818,38 +984,14 @@ const TeamPage = () => {
                 style={{
                   transform: `translateY(${index % 2 === 0 ? '-8px' : '8px'})`,
                 }}
-                className="
-                  group relative z-0
-                  w-full max-w-[90px]
-                  cursor-pointer
-                  rounded-full border-0
-                  bg-transparent p-0
-                  transition-all duration-300
-                  hover:z-20 hover:scale-105
-                  focus:z-20 focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[#f1d52b]
-                  focus-visible:ring-offset-4
-                  focus-visible:ring-offset-[#211a2a]
-                "
+                className="group relative z-0 w-full max-w-[90px] cursor-pointer rounded-full border-0 bg-transparent p-0 transition-all duration-300 hover:z-20 hover:scale-105 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d52b] focus-visible:ring-offset-4 focus-visible:ring-offset-[#211a2a]"
               >
-                <span
-                  className="
-                    block aspect-[3/5] w-full
-                    overflow-hidden rounded-full
-                    bg-[#39313f]
-                    shadow-[0_8px_25px_rgba(0,0,0,0.25)]
-                  "
-                >
+                <span className="block aspect-[3/5] w-full overflow-hidden rounded-full bg-[#39313f] shadow-[0_8px_25px_rgba(0,0,0,0.25)]">
                   <img
                     src={member.photo}
                     alt={member.name}
                     loading="lazy"
-                    className="
-                      h-full w-full object-cover
-                      transition-transform duration-500
-                      group-hover:scale-110
-                    "
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </span>
               </button>
@@ -870,17 +1012,7 @@ const TeamPage = () => {
 
       {activeMember && (
         <div
-          className="
-            fixed inset-0 z-[200]
-            flex items-start justify-center
-            overflow-y-auto
-            bg-black/60
-            px-3 pb-3
-            pt-[clamp(24px,5vh,56px)]
-            backdrop-blur-[3px]
-            sm:px-6 sm:pb-6
-            sm:pt-[clamp(32px,6vh,72px)]
-          "
+          className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/60 px-3 pb-3 pt-[clamp(24px,5vh,56px)] backdrop-blur-[3px] sm:px-6 sm:pb-6 sm:pt-[clamp(32px,6vh,72px)]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeProfile();
@@ -891,18 +1023,7 @@ const TeamPage = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="member-modal-title"
-            className="
-              relative my-0 w-full max-w-[1080px]
-              max-h-[calc(100dvh-48px)]
-              overflow-y-auto overscroll-contain
-              rounded-2xl border border-gray-200
-              bg-white p-5
-              text-left text-[#211a2a]
-              shadow-[0_25px_80px_rgba(0,0,0,0.30)]
-              animate-[modalEnter_0.22s_ease-out]
-              sm:max-h-[calc(100dvh-80px)]
-              sm:p-7 md:p-8
-            "
+            className="relative my-0 max-h-[calc(100dvh-48px)] w-full max-w-[1080px] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-5 text-left text-[#211a2a] shadow-[0_25px_80px_rgba(0,0,0,0.30)] animate-[modalEnter_0.22s_ease-out] sm:max-h-[calc(100dvh-80px)] sm:p-7 md:p-8"
           >
             {/* TOP BAR */}
 
@@ -912,14 +1033,7 @@ const TeamPage = () => {
                   type="button"
                   onClick={() => navigateProfile('previous')}
                   aria-label={t.previousMember}
-                  className="
-                    flex h-10 w-10 items-center justify-center
-                    rounded-full bg-gray-100
-                    text-xl text-gray-500
-                    transition hover:bg-gray-200 hover:text-black
-                    focus:outline-none focus-visible:ring-2
-                    focus-visible:ring-[#58228e]
-                  "
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
                 >
                   <span aria-hidden="true">&lt;</span>
                 </button>
@@ -928,26 +1042,14 @@ const TeamPage = () => {
                   type="button"
                   onClick={() => navigateProfile('next')}
                   aria-label={t.nextMember}
-                  className="
-                    flex h-10 w-10 items-center justify-center
-                    rounded-full bg-gray-100
-                    text-xl text-gray-500
-                    transition hover:bg-gray-200 hover:text-black
-                    focus:outline-none focus-visible:ring-2
-                    focus-visible:ring-[#58228e]
-                  "
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
                 >
                   <span aria-hidden="true">&gt;</span>
                 </button>
               </div>
 
               <span
-                className="
-                  ml-auto mr-4
-                  text-[10px] font-medium
-                  tracking-wider text-gray-400
-                  tabular-nums
-                "
+                className="ml-auto mr-4 text-[10px] font-medium tracking-wider text-gray-400 tabular-nums"
                 aria-live="polite"
               >
                 {String(activeIndex + 1).padStart(2, '0')}
@@ -960,14 +1062,7 @@ const TeamPage = () => {
                 type="button"
                 onClick={closeProfile}
                 aria-label={t.closeProfile}
-                className="
-                  flex h-10 w-10 items-center justify-center
-                  rounded-full bg-gray-100
-                  text-xl text-gray-500
-                  transition hover:bg-gray-200 hover:text-black
-                  focus:outline-none focus-visible:ring-2
-                  focus-visible:ring-[#58228e]
-                "
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
               >
                 ×
               </button>
@@ -975,21 +1070,10 @@ const TeamPage = () => {
 
             {/* PROFILE CONTENT */}
 
-            <div
-              className="
-                grid grid-cols-1 gap-8
-                sm:grid-cols-[240px_minmax(0,1fr)]
-                sm:gap-8 md:gap-10
-              "
-            >
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-[240px_minmax(0,1fr)] sm:gap-8 md:gap-10">
               {/* MEMBER IDENTITY */}
 
-              <div
-                className="
-                  flex min-w-0 flex-col
-                  items-center sm:items-start
-                "
-              >
+              <div className="flex min-w-0 flex-col items-center sm:items-start">
                 <img
                   src={activeMember.photo}
                   alt={activeMember.name}
@@ -998,11 +1082,7 @@ const TeamPage = () => {
 
                 <h2
                   id="member-modal-title"
-                  className="
-                    mt-5 text-center
-                    text-2xl font-semibold
-                    sm:text-left
-                  "
+                  className="mt-5 text-center text-2xl font-semibold sm:text-left"
                 >
                   {activeMember.name}
                 </h2>
@@ -1015,11 +1095,7 @@ const TeamPage = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="GitHub"
-                    className="
-                      text-gray-400
-                      transition-colors
-                      hover:text-[#211a2a]
-                    "
+                    className="text-gray-400 transition-colors hover:text-[#211a2a]"
                   >
                     <GithubIcon />
                   </a>
@@ -1028,35 +1104,24 @@ const TeamPage = () => {
 
               {/* PROFILE INFORMATION */}
 
-              <div
-                className="
-                  grid min-w-0 grid-cols-1 gap-8
-                  sm:grid-cols-2 sm:gap-8
-                "
-              >
+              <div className="grid min-w-0 grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-8">
                 {(
                   [
                     ['about', 'experience', 'fullstack', 'goals'],
                     ['superpower', 'helpful', 'future'],
                   ] as ProfileFieldKey[][]
-                ).map((column, columnIndex) => (
-                  <div
-                    key={columnIndex}
+                ).map((column) => (
+                <div
+                  key={column[0]}
                     className="flex min-w-0 flex-col gap-6"
                   >
-                    {column.map((key) => {
-                      const value = activeMember[key];
-
-                      if (!value.trim()) return null;
-
-                      return (
-                        <ProfileField
-                          key={key}
-                          label={t.profileFields[key]}
-                          value={value}
-                        />
-                      );
-                    })}
+                    {column.map((key) => (
+                      <ProfileField
+                        key={key}
+                        label={t.profileFields[key]}
+                        value={activeMember[key][language]}
+                      />
+                    ))}
                   </div>
                 ))}
               </div>
@@ -1064,19 +1129,9 @@ const TeamPage = () => {
 
             {/* PROFILE PAGINATION */}
 
-            <div
-              className="
-                mt-8 flex flex-col
-                items-center
-                border-t border-gray-100
-                pt-5
-              "
-            >
+            <div className="mt-8 flex flex-col items-center border-t border-gray-100 pt-5">
               <div
-                className="
-                  flex max-w-full flex-wrap
-                  items-center justify-center gap-2
-                "
+                className="flex max-w-full flex-wrap items-center justify-center gap-2"
                 aria-label={t.memberNavigation}
               >
                 {allMembers.map((member, index) => (
@@ -1088,12 +1143,9 @@ const TeamPage = () => {
                     aria-current={activeIndex === index ? 'step' : undefined}
                     title={member.name}
                     className={`
-                      h-2 rounded-full
-                      transition-all duration-300
-                      focus:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-[#000000]
-                      focus-visible:ring-offset-2
+                      h-2 rounded-full transition-all duration-300
+                      focus:outline-none focus-visible:ring-2
+                      focus-visible:ring-[#000000] focus-visible:ring-offset-2
                       ${
                         activeIndex === index
                           ? 'w-6 bg-[#000000]'
@@ -1104,7 +1156,9 @@ const TeamPage = () => {
                 ))}
               </div>
 
-              <p className="mt-3 text-[10px] text-gray-400">{t.exploreTeam}</p>
+              <p className="mt-3 text-[10px] text-gray-400">
+                {t.exploreTeam}
+              </p>
             </div>
           </div>
         </div>

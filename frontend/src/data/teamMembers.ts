@@ -68,8 +68,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "",
-      ua: "",
+      en: "The superpower is still a mystery, but the intrigue is already there!",
+      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
     },
     {
       en: "",
@@ -79,7 +79,7 @@ export const allMembers: MemberProfile[] = [
       en: "",
       ua: "",
     },
-    "https://github.com/",
+    "",
   ),
 
   createMember(
@@ -147,7 +147,7 @@ export const allMembers: MemberProfile[] = [
       en: "I would like to continue Developern my skills in this field. If possible, I would like to pursue my career in Germany.",
       ua: "Я хотів би й надалі розвиватися в цій сфері. Якщо буде можливість, хотів би побудувати свою кар'єру в Німеччині.",
     },
-    "https://github.com/",
+    "https://github.com/artemlsn",
   ),
 
   createMember(
@@ -238,8 +238,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "",
-      ua: "",
+      en: "The superpower is still a mystery, but the intrigue is already there!",
+      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
     },
     {
       en: "",
@@ -249,7 +249,7 @@ export const allMembers: MemberProfile[] = [
       en: "",
       ua: "",
     },
-    "https://github.com/",
+    "",
   ),
 
   createMember(
@@ -283,7 +283,7 @@ export const allMembers: MemberProfile[] = [
       en: "I combine my background in psychotherapy with an interest in software development. I am developing TreatField and aim to deepen my knowledge of software architecture and programming so that, in the future, I can independently build and improve IT products.",
       ua: "Поєдную досвід у психотерапії з інтересом до розробки: розвиваю TreatField, прагну поглиблювати знання архітектури та програмування й у перспективі самостійно створювати та вдосконалювати IT-продукти.",
     },
-    "https://github.com/",
+    "",
   ),
 
   createMember(
@@ -385,7 +385,7 @@ export const allMembers: MemberProfile[] = [
       en: "I want to work as a developer for an international IT company and not be tied to just one country.",
       ua: "Хочу працювати розробником у міжнародній IT-компанії та не бути прив’язаною до однієї країни.",
     },
-    "https://github.com/anastasiametis92-sta",
+    "https://github.com/anastasiametis92-star",
   ),
 
   createMember(
@@ -442,8 +442,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "",
-      ua: "",
+      en: "The superpower is still a mystery, but the intrigue is already there!",
+      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
     },
     {
       en: "",
@@ -453,6 +453,6 @@ export const allMembers: MemberProfile[] = [
       en: "",
       ua: "",
     },
-    "https://github.com/",
+    "",
   ),
 ];

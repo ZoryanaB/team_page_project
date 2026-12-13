@@ -8,6 +8,13 @@ import {
   Sparkles,
 } from 'lucide-react';
 
+import type {
+  Language,
+  LocalizedText,
+  MemberProfile,
+  Translations,
+} from './types/team';
+
 import defaultPhoto from './images/default.png';
 import zoryxPhoto from './images/zoryx.png';
 import sofiaPhoto from './images/sofia.png';
@@ -18,61 +25,7 @@ import vasiaPhoto from './images/vasia.png';
 import ivanPhoto from './images/ivan.png';
 import artemPhoto from './images/artem.png';
 
-import AIAcknowledgment from './components/AIAcknowledgment';
-import ProfileModal from './components/ProfileModal';
-import TeamSection from './components/TeamSection';
-import type { TeamHighlight } from './components/TeamHighlights';
-
-// ============================================
-// 1. TYPES
-// ============================================
-
-type Language = 'en' | 'ua';
-
-type LocalizedText = {
-  en: string;
-  ua: string;
-};
-
-type ProfileFieldKey =
-  | 'about'
-  | 'experience'
-  | 'fullstack'
-  | 'goals'
-  | 'superpower'
-  | 'helpful'
-  | 'future';
-
-type MemberProfile = {
-  id: string;
-  photo: string;
-  name: string;
-  about: LocalizedText;
-  experience: LocalizedText;
-  fullstack: LocalizedText;
-  goals: LocalizedText;
-  superpower: LocalizedText;
-  helpful: LocalizedText;
-  future: LocalizedText;
-  github: string;
-};
-
-type Translations = {
-  title: string;
-  teamIdentityTitle: string;
-  teamIdentityDescription: string;
-  galleryLabel: string;
-  valuesLabel: string;
-  profileFields: Record<ProfileFieldKey, string>;
-  previousMember: string;
-  nextMember: string;
-  closeProfile: string;
-  memberNavigation: string;
-  goToProfile: string;
-  exploreTeam: string;
-  viewProfile: string;
-  highlights: TeamHighlight[];
-};
+import TeamPageContent from './components/TeamPageContent';
 
 // ============================================
 // 2. MEMBER CREATOR
@@ -666,54 +619,38 @@ const TeamPage = () => {
   // ============================================
 
   return (
-    <main className="min-h-screen w-full bg-white p-3 font-sans sm:p-4 lg:p-5">
-      {/* TEAM SECTION */}
-
-      <TeamSection
-        language={language}
-        onLanguageChange={setLanguage}
-        title={t.title}
-        members={allMembers}
-        galleryLabel={t.galleryLabel}
-        viewProfileLabel={t.viewProfile}
-        onSelectMember={(selectedMember, button) => {
-          previousFocusRef.current = button;
-          setActiveMember(selectedMember);
-        }}
-        teamIdentityTitle={t.teamIdentityTitle}
-        teamIdentityDescription={t.teamIdentityDescription}
-        valuesLabel={t.valuesLabel}
-        highlights={t.highlights}
-      />
-
-      {/* AI ACKNOWLEDGMENT */}
-
-      <AIAcknowledgment language={language} />
-
-      {/* PROFILE MODAL */}
-
-      {activeMember && (
-        <ProfileModal
-          member={activeMember}
-          members={allMembers}
-          language={language}
-          activeIndex={activeIndex}
-          totalMembers={totalMembers}
-          profileFields={t.profileFields}
-          previousMember={t.previousMember}
-          nextMember={t.nextMember}
-          closeProfileLabel={t.closeProfile}
-          memberNavigation={t.memberNavigation}
-          goToProfile={t.goToProfile}
-          exploreTeam={t.exploreTeam}
-          closeButtonRef={closeButtonRef}
-          onClose={closeProfile}
-          onNavigate={navigateProfile}
-          onSelectMember={setActiveMember}
-        />
-      )}
-    </main>
+    <TeamPageContent
+      language={language}
+      onLanguageChange={setLanguage}
+      title={t.title}
+      members={allMembers}
+      galleryLabel={t.galleryLabel}
+      viewProfileLabel={t.viewProfile}
+      onSelectMember={(selectedMember, button) => {
+        previousFocusRef.current = button;
+        setActiveMember(selectedMember);
+      }}
+      teamIdentityTitle={t.teamIdentityTitle}
+      teamIdentityDescription={t.teamIdentityDescription}
+      valuesLabel={t.valuesLabel}
+      highlights={t.highlights}
+      activeMember={activeMember}
+      activeIndex={activeIndex}
+      totalMembers={totalMembers}
+      profileFields={t.profileFields}
+      previousMember={t.previousMember}
+      nextMember={t.nextMember}
+      closeProfileLabel={t.closeProfile}
+      memberNavigation={t.memberNavigation}
+      goToProfile={t.goToProfile}
+      exploreTeam={t.exploreTeam}
+      closeButtonRef={closeButtonRef}
+      onClose={closeProfile}
+      onNavigate={navigateProfile}
+      onProfileSelect={setActiveMember}
+    />
   );
+
 };
 
 export default TeamPage;

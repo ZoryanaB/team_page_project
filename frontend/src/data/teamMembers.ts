@@ -1,15 +1,15 @@
+import type { LocalizedText, MemberProfile } from "../types/team";
 
-import type { LocalizedText, MemberProfile } from '../types/team';
-
-import defaultPhoto from '../images/default.png';
-import zoryxPhoto from '../images/zoryx.png';
-import sofiaPhoto from '../images/sofia.png';
-import anastasiaPhoto from '../images/anastasia.png';
-import antonPhoto from '../images/anton.png';
-import olgaPhoto from '../images/olga.png';
-import vasiaPhoto from '../images/vasia.png';
-import ivanPhoto from '../images/ivan.png';
-import artemPhoto from '../images/artem.png';
+import defaultPhoto from "../images/default.png";
+import zoryxPhoto from "../images/zoryx.png";
+import sofiaPhoto from "../images/sofia.png";
+import anastasiaPhoto from "../images/anastasia.png";
+import antonPhoto from "../images/anton.png";
+import olgaPhoto from "../images/olga.png";
+import vasiaPhoto from "../images/vasia.png";
+import ivanPhoto from "../images/ivan.png";
+import artemPhoto from "../images/artem.png";
+import kirillPhoto from "../images/kirill.png";
 
 // ============================================
 // MEMBER CREATOR
@@ -27,7 +27,10 @@ const createMember = (
   future: LocalizedText,
   github: string,
 ): MemberProfile => ({
-  id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  id: name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, ""),
   photo,
   name,
   about,
@@ -47,409 +50,409 @@ const createMember = (
 export const allMembers: MemberProfile[] = [
   createMember(
     defaultPhoto,
-    'Levi',
+    "Levi",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     zoryxPhoto,
-    'Zoryana Bolgarina',
+    "Zoryana Bolgarina",
     {
-      en: 'I am a lone wolf who enjoys spending time with my Border Collie.',
-      ua: 'Я — одинак за характером, який любить проводити час зі своїм бордер-коллі.',
+      en: "I am a lone wolf who enjoys spending time with my Border Collie.",
+      ua: "Я — одинак за характером, який любить проводити час зі своїм бордер-коллі.",
     },
     {
-      en: 'Medicine, research, and publications. I am working on developing my product.',
-      ua: 'Медицина, наукові дослідження та публікації. Працюю над розробкою власного продукту.',
+      en: "Medicine, research, and publications. I am working on developing my product.",
+      ua: "Медицина, наукові дослідження та публікації. Працюю над розробкою власного продукту.",
     },
     {
-      en: 'I want to learn coding so I can bring my ideas to life. I have some previous experience in web development, which sparked my interest and motivated me to explore it further. I am also attracted by the flexibility of remote work, which could allow me to work from anywhere without being physically based in a country.',
-      ua: 'Хочу навчитися програмувати, щоб втілювати власні ідеї в життя. Маю попередній досвід у веброзробці, який зацікавив мене та мотивував розвиватися в цьому напрямі. Також мене приваблює гнучкість віддаленої роботи, адже вона дає змогу працювати з будь-якої точки світу, не прив’язуючись до конкретної країни.',
+      en: "I want to learn coding so I can bring my ideas to life. I have some previous experience in web development, which sparked my interest and motivated me to explore it further. I am also attracted by the flexibility of remote work, which could allow me to work from anywhere without being physically based in a country.",
+      ua: "Хочу навчитися програмувати, щоб втілювати власні ідеї в життя. Маю попередній досвід у веброзробці, який зацікавив мене та мотивував розвиватися в цьому напрямі. Також мене приваблює гнучкість віддаленої роботи, адже вона дає змогу працювати з будь-якої точки світу, не прив’язуючись до конкретної країни.",
     },
     {
-      en: 'To secure a job in full-stack development during the training or shortly after completing it, gain practical experience, and eventually relocate to Canada or the UK.',
-      ua: 'Знайти роботу у сфері Fullstack-розробки під час навчання або невдовзі після його завершення, здобути практичний досвід і в перспективі переїхати до Канади або Великої Британії.',
+      en: "To secure a job in full-stack development during the training or shortly after completing it, gain practical experience, and eventually relocate to Canada or the UK.",
+      ua: "Знайти роботу у сфері Fullstack-розробки під час навчання або невдовзі після його завершення, здобути практичний досвід і в перспективі переїхати до Канади або Великої Британії.",
     },
     {
-      en: 'Ability to quickly learn new information and apply knowledge in practice. English proficiency at B2 level or above.',
-      ua: 'Здатність швидко засвоювати нову інформацію та застосовувати знання на практиці. Рівень володіння англійською мовою — B2 або вище.',
+      en: "Ability to quickly learn new information and apply knowledge in practice. English proficiency at B2 level or above.",
+      ua: "Здатність швидко засвоювати нову інформацію та застосовувати знання на практиці. Рівень володіння англійською мовою — B2 або вище.",
     },
     {
-      en: 'I am learning manual and automated testing, so I can contribute to testing shared projects, checking functionality, verifying locator stability, and providing recommendations for improving code quality.',
-      ua: 'Вивчаю мануальне й автоматизоване тестування, тому можу долучатися до тестування спільних проєктів, перевіряти функціональність, стабільність локаторів і надавати рекомендації щодо покращення якості коду.',
+      en: "I am learning manual and automated testing, so I can contribute to testing shared projects, checking functionality, verifying locator stability, and providing recommendations for improving code quality.",
+      ua: "Вивчаю мануальне й автоматизоване тестування, тому можу долучатися до тестування спільних проєктів, перевіряти функціональність, стабільність локаторів і надавати рекомендації щодо покращення якості коду.",
     },
     {
-      en: 'Living in England or Canada, pursuing my dreams, continuing to grow professionally, and travelling with my Border Collie.',
-      ua: 'Живу в Англії або Канаді, реалізовую власні мрії, продовжую професійно розвиватися та подорожую зі своїм бордер-коллі.',
+      en: "Living in England or Canada, pursuing my dreams, continuing to grow professionally, and travelling with my Border Collie.",
+      ua: "Живу в Англії або Канаді, реалізовую власні мрії, продовжую професійно розвиватися та подорожую зі своїм бордер-коллі.",
     },
-    'https://github.com/ZoryanaB',
+    "https://github.com/ZoryanaB",
   ),
 
   createMember(
     artemPhoto,
-    'Artem Lisnytskyi',
+    "Artem Lisnytskyi",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     sofiaPhoto,
-    'Sofiia Kryvoruchko',
+    "Sofiia Kryvoruchko",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     olgaPhoto,
-    'Olga Demydovych',
+    "Olga Demydovych",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     defaultPhoto,
-    'roman.senyk.2005',
+    "roman.senyk.2005",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     antonPhoto,
-    'Anton Fedorets',
+    "Anton Fedorets",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
-    defaultPhoto,
-    'Kirill Parhatskiy',
+    kirillPhoto,
+    "Kirill Parhatskiy",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "Hi! I am from Kyiv, combining my studies with an active start in IT. I am passionate about technology and video games. I decided not to put my career on hold and start mastering the Fullstack + Mobile stack right now to write code and build real products.",
+      ua: "Привіт! Я з Києва, поєдную навчання з активним стартом в IT. Захоплююся технологіями та комп’ютерними іграми. Вирішив не відкладати кар’єру на потім, а вже зараз опанувати стек Fullstack + Mobile, щоб писати код і створювати реальні продукти.",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Currently focused on studies and self-development. No commercial development experience yet, starting from scratch.",
+      ua: "Зараз фокусуюся на навчанні та саморозвитку. Досвіду в комерційній розробці поки що немає, починаю з нуля.",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "I want to build cool products and write clean code. I am attracted by the freedom of remote work, a flexible schedule, and the prospect of entering the international market.",
+      ua: "Хочу створювати круті продукти та писати якісний код. Мене приваблює свобода віддаленої роботи, гнучкий графік та перспектива виходу на міжнародний ринок.",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "Confidently master the Fullstack + Mobile stack during the course, build a strong portfolio of team and pet projects, and land my first developer role or contract after graduation.",
+      ua: "За час курсу впевнено опанувати стек Fullstack + Mobile, зібрати сильне портфоліо з командних та пет-проєктів і знайти першу роботу або контракт у розробці після випуску.",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "Problem-solving, analytical thinking, and fast information search. I am used to figuring out complex tasks independently until I find a working solution.",
+      ua: "Вирішення проблем, аналітика та швидкий пошук інформації. Я звик розбиратися в складних задачах самостійно, поки не знайду робоче рішення.",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "I have enough free time during the day and evening to quickly pick up technical tasks, testing, or bug fixes, helping the team stay ahead of deadlines.",
+      ua: "Маю достатньо вільного часу вдень та ввечері, щоб оперативно підхоплювати технічні задачі, тестування чи правки, допомагаючи команді вкладатися в дедлайни.",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Working remotely as a Fullstack or Mobile developer on international projects, continuously leveling up my skills toward the Senior level.",
+      ua: "Працюю віддалено Fullstack або Mobile-розробником на закордонних проєктах, постійно прокачую скіли та рухаюся до рівня Senior.",
     },
-    'https://github.com/',
+    "https://github.com/DontuKilo",
   ),
 
   createMember(
     vasiaPhoto,
-    'Vasia Kondruk',
+    "Vasia Kondruk",
     {
-      en: 'I have a background in finance. I love everything related to math. I love traveling and having a good time. My hobbies are volleyball and football.',
-      ua: 'Маю фінансову освіту. Люблю все, що пов’язане з математикою. Подобається подорожувати та добре проводити час. Серед моїх захоплень — волейбол і футбол.',
+      en: "I have a background in finance. I love everything related to math. I love traveling and having a good time. My hobbies are volleyball and football.",
+      ua: "Маю фінансову освіту. Люблю все, що пов’язане з математикою. Подобається подорожувати та добре проводити час. Серед моїх захоплень — волейбол і футбол.",
     },
     {
-      en: 'I have a degree in finance and credit, previously worked at a bank, and currently work as an international long-haul truck driver.',
-      ua: 'Маю диплом за спеціальністю «Фінанси і кредит», раніше працював у банку, а зараз працюю міжнародним далекобійником.',
+      en: "I have a degree in finance and credit, previously worked at a bank, and currently work as an international long-haul truck driver.",
+      ua: "Маю диплом за спеціальністю «Фінанси і кредит», раніше працював у банку, а зараз працюю міжнародним далекобійником.",
     },
     {
       en: 'I want to switch to a career where I can keep growing continuously, work on interesting tasks, and have stable long-term prospects. Fullstack appeals to me because I will be able to build a product on my own from idea to finished result and see both the interface and what happens "under the hood."',
-      ua: 'Хочу перейти у сферу, де зможу постійно розвиватися, працювати над цікавими завданнями та мати стабільні довгострокові перспективи. Fullstack приваблює мене можливістю самостійно створювати продукт від ідеї до готового результату, розуміючи як роботу інтерфейсу, так і те, що відбувається «під капотом».',
+      ua: "Хочу перейти у сферу, де зможу постійно розвиватися, працювати над цікавими завданнями та мати стабільні довгострокові перспективи. Fullstack приваблює мене можливістю самостійно створювати продукт від ідеї до готового результату, розуміючи як роботу інтерфейсу, так і те, що відбувається «під капотом».",
     },
     {
-      en: 'To master the full development cycle, build several personal projects for my portfolio before graduating, and prepare for my first job in IT.',
-      ua: 'Опановувати повний цикл розробки, створити кілька власних проєктів для портфоліо ще до завершення навчання та підготуватися до першої роботи в IT.',
+      en: "To master the full development cycle, build several personal projects for my portfolio before graduating, and prepare for my first job in IT.",
+      ua: "Опановувати повний цикл розробки, створити кілька власних проєктів для портфоліо ще до завершення навчання та підготуватися до першої роботи в IT.",
     },
     {
-      en: 'Perseverance and discipline. Working as a long-haul truck driver has trained me to stay focused, meet deadlines, and not give up when things get tough.',
-      ua: 'Наполегливість і дисципліна. Робота далекобійником навчила мене зберігати концентрацію, дотримуватися термінів і не здаватися, коли виникають труднощі.',
+      en: "Perseverance and discipline. Working as a long-haul truck driver has trained me to stay focused, meet deadlines, and not give up when things get tough.",
+      ua: "Наполегливість і дисципліна. Робота далекобійником навчила мене зберігати концентрацію, дотримуватися термінів і не здаватися, коли виникають труднощі.",
     },
     {
-      en: 'I am always happy to help with anything I have already gone through myself, to the best of my ability.',
-      ua: 'Завжди радий допомогти з усім, із чим уже мав справу сам, у межах своїх можливостей.',
+      en: "I am always happy to help with anything I have already gone through myself, to the best of my ability.",
+      ua: "Завжди радий допомогти з усім, із чим уже мав справу сам, у межах своїх можливостей.",
     },
     {
-      en: 'I want to work as a developer at a great company with a strong team and room to grow.',
-      ua: 'Хочу працювати розробником у чудовій компанії з сильною командою та можливостями для професійного розвитку.',
+      en: "I want to work as a developer at a great company with a strong team and room to grow.",
+      ua: "Хочу працювати розробником у чудовій компанії з сильною командою та можливостями для професійного розвитку.",
     },
-    'https://github.com/V-Kondruk/',
+    "https://github.com/V-Kondruk/",
   ),
 
   createMember(
     anastasiaPhoto,
-    'Anastasia Karakushan',
+    "Anastasia Karakushan",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     ivanPhoto,
-    'Ivan Rudyk',
+    "Ivan Rudyk",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 
   createMember(
     defaultPhoto,
-    '@deolikan',
+    "@deolikan",
     {
-      en: 'A short story about me...',
-      ua: 'Коротка історія про себе...',
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
     },
     {
-      en: 'Professional experience or field of activity...',
-      ua: 'Професійний досвід або сфера діяльності...',
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
     },
     {
-      en: 'Why I decided to become a Fullstack Developer...',
-      ua: 'Чому я вирішив стати Fullstack-розробником...',
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
     },
     {
-      en: 'My learning goals...',
-      ua: 'Мої цілі під час навчання...',
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
     },
     {
-      en: 'My superpower or greatest strength...',
-      ua: 'Моя суперсила або найсильніша сторона...',
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
     },
     {
-      en: 'How I can help other students...',
-      ua: 'Чим можу бути корисним іншим студентам...',
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
     },
     {
-      en: 'Where I see myself after graduation...',
-      ua: 'Де бачу себе після завершення навчання...',
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
     },
-    'https://github.com/',
+    "https://github.com/",
   ),
 ];

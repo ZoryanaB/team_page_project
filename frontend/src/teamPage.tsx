@@ -1,5 +1,5 @@
-
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { useProfileModal } from './hooks/useProfileModal';
 
 import { ShieldCheck, Target, HeartHandshake, Sparkles } from 'lucide-react';
 
@@ -14,13 +14,9 @@ import ivanPhoto from './images/ivan.png';
 import artemPhoto from './images/artem.png';
 
 import AIAcknowledgment from './components/AIAcknowledgment';
-import TeamIdentity, {
-  type TeamHighlight,
-} from './components/TeamIdentity';
-import LanguageSwitcher from './components/LanguageSwitcher';
 import ProfileModal from './components/ProfileModal';
-import TeamHeader from './components/TeamHeader';
-import TeamMembersGallery from './components/TeamMembersGallery';
+import TeamSection from './components/TeamSection';
+import type { TeamHighlight } from './components/TeamIdentity';
 
 // ============================================
 // 1. TYPES
@@ -643,100 +639,22 @@ const translations: Record<Language, Translations> = {
 // 10. TEAM PAGE
 // ============================================
 
+
 const TeamPage = () => {
   const [language, setLanguage] = useState<Language>('en');
-  const [activeMember, setActiveMember] = useState<MemberProfile | null>(null);
 
-  const previousFocusRef = useRef<HTMLButtonElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-  const wasModalOpenRef = useRef(false);
+  const {
+    activeMember,
+    setActiveMember,
+    totalMembers,
+    activeIndex,
+    previousFocusRef,
+    closeButtonRef,
+    navigateProfile,
+    closeProfile,
+  } = useProfileModal(allMembers);
 
   const t = translations[language];
-
-  const totalMembers = allMembers.length;
-  const isModalOpen = activeMember !== null;
-
-  const activeIndex = activeMember
-  ? allMembers.indexOf(activeMember)
-  : -1;
-
-  // ============================================
-  // PROFILE NAVIGATION
-  // ============================================
-
-  const navigateProfile = useCallback(
-    (direction: 'previous' | 'next') => {
-      setActiveMember((current) => {
-        if (!current) return null;
-
-        const index = allMembers.indexOf(current);
-
-        const nextIndex =
-          direction === 'next'
-            ? (index + 1) % totalMembers
-            : (index - 1 + totalMembers) % totalMembers;
-
-        return allMembers[nextIndex];
-      });
-    },
-    [totalMembers],
-  );
-
-  const closeProfile = useCallback(() => {
-    setActiveMember(null);
-  }, []);
-
-  // ============================================
-  // MODAL BEHAVIOR AND KEYBOARD NAVIGATION
-  // ============================================
-
-  useEffect(() => {
-    if (!isModalOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeProfile();
-      }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        navigateProfile('next');
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        navigateProfile('previous');
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isModalOpen, closeProfile, navigateProfile]);
-
-  // ============================================
-  // RESTORE FOCUS AFTER CLOSING MODAL
-  // ============================================
-
-  useEffect(() => {
-    if (isModalOpen) {
-      wasModalOpenRef.current = true;
-      return;
-    }
-
-    if (wasModalOpenRef.current) {
-      previousFocusRef.current?.focus();
-      wasModalOpenRef.current = false;
-    }
-  }, [isModalOpen]);
 
   // ============================================
   // RENDER
@@ -746,42 +664,27 @@ const TeamPage = () => {
     <main className="min-h-screen w-full bg-white p-3 font-sans sm:p-4 lg:p-5">
       {/* TEAM SECTION */}
 
-      <section
-        className="relative isolate w-full overflow-hidden rounded-xl bg-[#30263d] px-4 pb-0 pt-12 shadow-[0_12px_32px_rgba(20,14,25,0.28)] sm:px-8 sm:pt-14 lg:px-10 lg:pt-16"
-        aria-labelledby="team-title"
-      >
-        <LanguageSwitcher language={language} onChange={setLanguage} />
-
-        {/* PAGE TITLE */}
-
-        <TeamHeader title={t.title} />
-
-        {/* TEAM MEMBERS GALLERY */}
-
-        <TeamMembersGallery
-          members={allMembers}
-          ariaLabel={t.galleryLabel}
-          viewProfileLabel={t.viewProfile}
-          onSelect={(selectedMember, button) => {
-            previousFocusRef.current = button;
-            setActiveMember(selectedMember);
-          }}
-        />
-
-        {/* TEAM IDENTITY */}
-
-        <TeamIdentity
-          title={t.teamIdentityTitle}
-          description={t.teamIdentityDescription}
-          valuesLabel={t.valuesLabel}
-          highlights={t.highlights}
-        />
-      </section>
+      <TeamSection
+        language={language}
+        onLanguageChange={setLanguage}
+        title={t.title}
+        members={allMembers}
+        galleryLabel={t.galleryLabel}
+        viewProfileLabel={t.viewProfile}
+        onSelectMember={(selectedMember, button) => {
+          previousFocusRef.current = button;
+          setActiveMember(selectedMember);
+        }}
+        teamIdentityTitle={t.teamIdentityTitle}
+        teamIdentityDescription={t.teamIdentityDescription}
+        valuesLabel={t.valuesLabel}
+        highlights={t.highlights}
+      />
 
       {/* AI ACKNOWLEDGMENT */}
 
       <AIAcknowledgment language={language} />
-      
+
       {/* PROFILE MODAL */}
 
       {activeMember && (

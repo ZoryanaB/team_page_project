@@ -1,7 +1,10 @@
+
 import LanguageSwitcher from './LanguageSwitcher';
 import TeamHeader from './TeamHeader';
 import TeamMembersGallery from './TeamMembersGallery';
-import TeamIdentity, { type TeamHighlight } from './TeamIdentity';
+import TeamIdentity from './TeamIdentity';
+
+import type { TeamHighlight } from './TeamHighlights';
 
 type Language = 'en' | 'ua';
 

@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useProfileModal } from './hooks/useProfileModal';
 
-import { ShieldCheck, Target, HeartHandshake, Sparkles } from 'lucide-react';
+import {
+  ShieldCheck,
+  Target,
+  HeartHandshake,
+  Sparkles,
+} from 'lucide-react';
 
 import defaultPhoto from './images/default.png';
 import zoryxPhoto from './images/zoryx.png';
@@ -16,7 +21,7 @@ import artemPhoto from './images/artem.png';
 import AIAcknowledgment from './components/AIAcknowledgment';
 import ProfileModal from './components/ProfileModal';
 import TeamSection from './components/TeamSection';
-import type { TeamHighlight } from './components/TeamIdentity';
+import type { TeamHighlight } from './components/TeamHighlights';
 
 // ============================================
 // 1. TYPES

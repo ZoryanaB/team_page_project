@@ -154,34 +154,34 @@ export const allMembers: MemberProfile[] = [
     sofiaPhoto,
     "Sofiia Kryvoruchko",
     {
-      en: "A short story about me...",
-      ua: "Коротка історія про себе...",
+      en: "I have completed courses in UI/UX and graphic design and am currently building a portfolio (using Figma, with basic skills in layout implementation). I have experience working with design mockups and visual quality standards, and I am now systematically exploring front-end development and Git. My goal is not just to complete the lessons, but to genuinely learn how to build functional products—and to persist even when facing challenges.",
+      ua: "Закінчила курси з UI/UX та графічного дизайну, збираю портфоліо (Figma, базові навички верстки/роботи з макетами). Маю досвід роботи з дизайн-макетами та вимоги до візуальної якості, зараз системно освоюю фронтенд-розробку та Git. Для мене важливо не просто прослухати уроки, а реально навчитися робити робочі речі й не кидати на складнощах",
     },
     {
-      en: "Professional experience or field of activity...",
-      ua: "Професійний досвід або сфера діяльності...",
+      en: "No experience.",
+      ua: "Немає досвіду.",
     },
     {
-      en: "Why I decided to become a Fullstack Developer...",
-      ua: "Чому я вирішив стати Fullstack-розробником...",
+      en: "I want to learn how to program and, perhaps in the future, become a freelancer. I aspire to create websites and bring them to life on my own.",
+      ua: "Хочу навчитися програмувати, а в майбутньому, можливо, стати фрилансером. Прагну створювати вебсайти та самостійно втілювати їх у життя.",
     },
     {
-      en: "My learning goals...",
-      ua: "Мої цілі під час навчання...",
+      en: "I want to master programming, learn to independently find solutions in complex situations, and write code correctly—so that the products I create not only look good but also function properly.",
+      ua: "Хочу опанувати програмування, навчитися самостійно знаходити рішення у складних ситуаціях і правильно писати код, щоб створені продукти не лише мали гарний вигляд, а й коректно працювали.",
     },
     {
-      en: "My superpower or greatest strength...",
-      ua: "Моя суперсила або найсильніша сторона...",
+      en: "Goal-oriented, focused on results, and capable of quickly learning new things. Able to independently tackle complex tasks and see them through to a successful conclusion.",
+      ua: "Цілеспрямованість, орієнтація на результат та вміння швидко вчитися нового. Готовий самостійно розбиратися зі складними завданнями до переможного кінця.",
     },
     {
-      en: "How I can help other students...",
-      ua: "Чим можу бути корисним іншим студентам...",
+      en: "I am ready to help handle any situation. I am also available to assist fellow students with the UI/UX design of their projects—including selecting color palettes and typography—and to conduct regular interface reviews on specific days (for example, on weekends or in the evenings after regular classes).",
+      ua: "Готова допомогти справитися з будь-якою ситуацією. Готова допомагати одногрупникам із UI/UX-оформленням проєктів, підбором кольорів/типографіки та регулярним ревью інтерфейсів у визначені дні (наприклад, у вихідні чи вечори після основних занять)",
     },
     {
-      en: "Where I see myself after graduation...",
-      ua: "Де бачу себе після завершення навчання...",
+      en: "I work as a Junior Frontend Developer or UI/UX Specialist (with front-end implementation skills), both within teams and as a freelancer. I create user-friendly web interfaces, write clean, understandable code, and am actively developing my English skills to work with international clients. I combine design and development in both my own and commercial web projects—transforming mockups into functional websites—while building my portfolio and steadily progressing toward a role within an IT team.",
+      ua: "Працюю junior frontend-розробницею або UI/UX-спеціалісткою з навичками верстки в команді чи на фрилансі: створюю зручні вебінтерфейси, пишу зрозумілий код і розвиваю англійську для роботи з міжнародними замовниками. Поєдную дизайн і розробку у власних та комерційних вебпроєктах: перетворюю макети на робочі сайти, поповнюю портфоліо та впевнено рухаюся до позиції в IT-команд",
     },
-    "https://github.com/",
+    "https://github.com/sofiiakr23-ux",
   ),
 
   createMember(

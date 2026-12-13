@@ -9,6 +9,10 @@ import olgaPhoto from "../images/olga.png";
 import vasiaPhoto from "../images/vasia.png";
 import ivanPhoto from "../images/ivan.png";
 import artemPhoto from "../images/artem.png";
+ HEAD
+
+import kirillPhoto from "../images/kirill.png";
+ origin/main
 
 // ============================================
 // MEMBER CREATOR
@@ -119,6 +123,7 @@ export const allMembers: MemberProfile[] = [
     artemPhoto,
     "Artem Lisnytskyi",
     {
+ HEAD
       en: "A short story about me...",
       ua: "Коротка історія про себе...",
     },
@@ -145,6 +150,34 @@ export const allMembers: MemberProfile[] = [
     {
       en: "Where I see myself after graduation...",
       ua: "Де бачу себе після завершення навчання...",
+
+      en: "I currently live in Germany. At school, I particularly enjoyed mathematics and solving problems of different levels of difficulty. In my free time, I used to play volleyball.",
+      ua: "Живу зараз в Німеччині. В школі подобалась математика та виконання задач різних рівнів складності. Раніше у вільний час грав у волейбол.",
+    },
+    {
+      en: "I don't have any experience in programming yet. I am going to start learning everything from scratch. I am motivated and ready to gain new knowledge and develop my skills.",
+      ua: "Поки що я не маю досвіду в програмуванні. Я планую почати вивчати все з нуля. Я мотивований здобувати нові знання та розвивати свої навички.",
+    },
+    {
+      en: "I want to create websites and understand how everything works behind the scenes. In the future, I would like to work remotely and have the freedom to work from anywhere without being tied to one location.",
+      ua: "Я хочу створювати вебсайти та розуміти, як усе працює зсередини. У майбутньому я хотів би працювати віддалено та мати свободу працювати з будь-якого місця, не будучи прив'язаним до однієї локації.",
+    },
+    {
+      en: "I want to master Fullstack Development, learn how to create projects both independently and as part of a team, build an impressive portfolio and successfully complete the course.",
+      ua: "Хочу опанувату Fullstack-розробку. Навчитися створювати проєкти як самостійні так і спільні. Зробити класне портфоліо та успішно завершити курс.",
+    },
+    {
+      en: "I can stay calm in stressful situations, work well in a team and find solutions together with others. I am also willing to compromise and listen to different opinions.",
+      ua: "Я вмію залишатися спокійним у стресових ситуаціях, добре працювати в команді та знаходити спільні рішення. Також я готовий іти на компроміси та прислухатися до різних думок.",
+    },
+    {
+      en: "I can help other students by completing my tasks on time, being reliable and not letting others down. I am also always ready to help other learners whenever I can.",
+      ua: "Я можу допомагати іншим учням, вчасно виконуючи свої завдання, бути надійним і не підводити інших. Також я завжди готовий допомогти іншим у міру своїх можливостей.",
+    },
+    {
+      en: "I would like to continue Developern my skills in this field. If possible, I would like to pursue my career in Germany.",
+      ua: "Я хотів би й надалі розвиватися в цій сфері. Якщо буде можливість, хотів би побудувати свою кар'єру в Німеччині.",
+>>>>>>> origin/main
     },
     "https://github.com/",
   ),
@@ -187,6 +220,7 @@ export const allMembers: MemberProfile[] = [
     olgaPhoto,
     "Olga Demydovych",
     {
+
       en: "By education, I am an engineer, and I currently work at a medical institution. My journey into software development began with a GoIT marathon, after which I decided to pursue a career as a developer.",
       ua: "За освітою — інженер, працюю в медичному закладі. Знайомство з розробкою почала з марафону GoIT, після чого вирішила опанувати професію розробника.",
     },
@@ -215,6 +249,36 @@ export const allMembers: MemberProfile[] = [
       ua: "Розробниця в дружній IT-команді, яка поєднує технічну точність із творчим підходом до інтерфейсів і працює над цікавими міжнародними або українськими проєктами.",
     },
     "https://github.com/olgademydovych/",
+
+      en: "A short story about me...",
+      ua: "Коротка історія про себе...",
+    },
+    {
+      en: "Professional experience or field of activity...",
+      ua: "Професійний досвід або сфера діяльності...",
+    },
+    {
+      en: "Why I decided to become a Fullstack Developer...",
+      ua: "Чому я вирішив стати Fullstack-розробником...",
+    },
+    {
+      en: "My learning goals...",
+      ua: "Мої цілі під час навчання...",
+    },
+    {
+      en: "My superpower or greatest strength...",
+      ua: "Моя суперсила або найсильніша сторона...",
+    },
+    {
+      en: "How I can help other students...",
+      ua: "Чим можу бути корисним іншим студентам...",
+    },
+    {
+      en: "Where I see myself after graduation...",
+      ua: "Де бачу себе після завершення навчання...",
+    },
+    "https://github.com/",
+ origin/main
   ),
 
   createMember(
@@ -286,6 +350,7 @@ export const allMembers: MemberProfile[] = [
   ),
 
   createMember(
+ 
     defaultPhoto,
     "Kirill Parhatskiy",
     {
@@ -317,6 +382,39 @@ export const allMembers: MemberProfile[] = [
       ua: "Де бачу себе після завершення навчання...",
     },
     "https://github.com/",
+
+    kirillPhoto,
+    "Kirill Parhatskiy",
+    {
+      en: "Hi! I am from Kyiv, combining my studies with an active start in IT. I am passionate about technology and video games. I decided not to put my career on hold and start mastering the Fullstack + Mobile stack right now to write code and build real products.",
+      ua: "Привіт! Я з Києва, поєдную навчання з активним стартом в IT. Захоплююся технологіями та комп’ютерними іграми. Вирішив не відкладати кар’єру на потім, а вже зараз опанувати стек Fullstack + Mobile, щоб писати код і створювати реальні продукти.",
+    },
+    {
+      en: "Currently focused on studies and self-development. No commercial development experience yet, starting from scratch.",
+      ua: "Зараз фокусуюся на навчанні та саморозвитку. Досвіду в комерційній розробці поки що немає, починаю з нуля.",
+    },
+    {
+      en: "I want to build cool products and write clean code. I am attracted by the freedom of remote work, a flexible schedule, and the prospect of entering the international market.",
+      ua: "Хочу створювати круті продукти та писати якісний код. Мене приваблює свобода віддаленої роботи, гнучкий графік та перспектива виходу на міжнародний ринок.",
+    },
+    {
+      en: "Confidently master the Fullstack + Mobile stack during the course, build a strong portfolio of team and pet projects, and land my first developer role or contract after graduation.",
+      ua: "За час курсу впевнено опанувати стек Fullstack + Mobile, зібрати сильне портфоліо з командних та пет-проєктів і знайти першу роботу або контракт у розробці після випуску.",
+    },
+    {
+      en: "Problem-solving, analytical thinking, and fast information search. I am used to figuring out complex tasks independently until I find a working solution.",
+      ua: "Вирішення проблем, аналітика та швидкий пошук інформації. Я звик розбиратися в складних задачах самостійно, поки не знайду робоче рішення.",
+    },
+    {
+      en: "I have enough free time during the day and evening to quickly pick up technical tasks, testing, or bug fixes, helping the team stay ahead of deadlines.",
+      ua: "Маю достатньо вільного часу вдень та ввечері, щоб оперативно підхоплювати технічні задачі, тестування чи правки, допомагаючи команді вкладатися в дедлайни.",
+    },
+    {
+      en: "Working remotely as a Fullstack or Mobile developer on international projects, continuously leveling up my skills toward the Senior level.",
+      ua: "Працюю віддалено Fullstack або Mobile-розробником на закордонних проєктах, постійно прокачую скіли та рухаюся до рівня Senior.",
+    },
+    "https://github.com/DontuKilo",
+ origin/main
   ),
 
   createMember(

@@ -12,7 +12,7 @@
     * 9. BEYOND THE FINISH LINE - Де бачиш себе після навчання
     * Свій профіль у GitHub або LinkedIn
 
-    @dontukilo @Artem @Anton Fedorets @Vasia_Kondruk @Olga @Anastasia Karakushan @soonnjjaa022308 @Ivan Rudyk заповнено https://docs.google.com/spreadsheets/d/146XPgoP80TkR4c9V8p7qipYxr1W3AdbMsOKi0IPieo4/edit?gid=1897875300#gid=1897875300
+    @dontukilo @Artem @Anton Fedorets @Vasia_Kondruk @Olga @Anastasia Karakushan @soonnjjaa022308 @Ivan Rudyk заповнено https://docs.google.com/spreadsheets/...
 
 2. THE SUM OF OUR PARTS - «Хто ми як команда»
     * Сильні сторони команди;
@@ -37,7 +37,7 @@
 
 4. Критерії прийому 
     * Є скріншоти дзвінків-знайомства
-        @zoryx @dontukilo @Artem @Vasia_Kondruk @Olga @Anastasia Karakushan
+        @zoryx @dontukilo @Artem @Vasia_Kondruk @Olga @Anastasia Karakushan @soonnjjaa022308
     * Є профілі всіх учасників команди, у кожному профілі всі 9 пунктів
 
     * Є розділ «Хто ми як команда» містить усі 5 складових: сильні сторони, різноманітність досвіду, спільні цілі, цінності, унікальність

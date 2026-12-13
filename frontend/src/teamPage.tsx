@@ -14,6 +14,13 @@ import ivanPhoto from './images/ivan.png';
 import artemPhoto from './images/artem.png';
 
 import AIAcknowledgment from './components/AIAcknowledgment';
+import TeamIdentity, {
+  type TeamHighlight,
+} from './components/TeamIdentity';
+import LanguageSwitcher from './components/LanguageSwitcher';
+import ProfileModal from './components/ProfileModal';
+import TeamHeader from './components/TeamHeader';
+import TeamMembersGallery from './components/TeamMembersGallery';
 
 // ============================================
 // 1. TYPES
@@ -47,13 +54,6 @@ type MemberProfile = {
   helpful: LocalizedText;
   future: LocalizedText;
   github: string;
-};
-
-type TeamHighlight = {
-  title: string;
-  description: string;
-  keywords: string;
-  icon: typeof ShieldCheck;
 };
 
 type Translations = {
@@ -640,205 +640,6 @@ const translations: Record<Language, Translations> = {
 };
 
 // ============================================
-// 6. SOCIAL ICON
-// ============================================
-
-const GithubIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-5 w-5"
-    fill="black"
-    aria-hidden="true"
-  >
-    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .73 2.62.52 3.26.4.1-.7.4-1.18.71-1.45-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.97.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.24-5.09 5.51.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-  </svg>
-);
-
-// ============================================
-// 7. PROFILE FIELD
-// ============================================
-
-const ProfileField = ({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) => {
-  const hasContent = value.trim() !== '' && value.trim() !== '...';
-
-  return (
-    <div className="min-w-0">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">
-        {label}
-      </p>
-
-      {hasContent && (
-        <p className="mt-2 break-words text-sm font-medium leading-relaxed text-[#29232f]">
-          {value}
-        </p>
-      )}
-    </div>
-  );
-};
-
-// ============================================
-// 8. LANGUAGE SWITCHER
-// ============================================
-
-const LanguageSwitcher = ({
-  language,
-  onChange,
-}: {
-  language: Language;
-  onChange: (language: Language) => void;
-}) => (
-  <div
-    className="absolute right-4 top-4 z-50 sm:right-6 sm:top-6"
-    aria-label="Language selection"
-  >
-    <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1 shadow-lg backdrop-blur-md">
-      {(['en', 'ua'] as const).map((lang) => (
-        <button
-          key={lang}
-          type="button"
-          onClick={() => onChange(lang)}
-          aria-pressed={language === lang}
-          aria-label={
-            lang === 'en' ? 'Switch to English' : 'Переключити українською'
-          }
-          className={`
-            min-w-[38px] rounded-full px-3 py-1.5
-            text-[11px] font-bold uppercase tracking-wider
-            transition-all duration-200
-            focus:outline-none focus-visible:ring-2
-            focus-visible:ring-[#f1d52b]
-            ${
-              language === lang
-                ? 'bg-[#f1d52b] text-[#30263d] shadow-sm'
-                : 'text-white/75 hover:bg-white/10 hover:text-white'
-            }
-          `}
-        >
-          {lang}
-        </button>
-      ))}
-    </div>
-  </div>
-);
-
-// ============================================
-// 9. TEAM IDENTITY SECTION
-// ============================================
-
-const TeamIdentity = ({ language }: { language: Language }) => {
-  const [activeHighlight, setActiveHighlight] = useState<number | null>(null);
-
-  const t = translations[language];
-
-  return (
-    <section
-      className="mx-auto w-full max-w-[1450px] px-3 pb-0 pt-10 sm:px-5 sm:pt-12 lg:px-6"
-      aria-labelledby="team-identity-title"
-    >
-      <div className="mb-8 flex w-full items-center gap-4 sm:mb-10">
-        <span className="h-px flex-1 bg-[#d8d1dc]" />
-
-        <h2
-          id="team-identity-title"
-          className="whitespace-nowrap text-center text-sm font-semibold uppercase tracking-[0.2em] text-[#f1d52b] sm:text-base"
-        >
-          {t.teamIdentityTitle}
-        </h2>
-
-        <span className="h-px flex-1 bg-[#d8d1dc]" />
-      </div>
-
-      <div className="mx-auto w-full max-w-[1250px] text-center">
-        <p className="text-sm leading-relaxed text-[#f5f0f7] sm:text-base md:text-lg">
-          {t.teamIdentityDescription}
-        </p>
-      </div>
-
-      <div
-        className="mx-auto mb-0 mt-10 grid w-full max-w-[1400px] grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-4 sm:gap-x-10 sm:gap-y-0 lg:gap-x-12"
-        aria-label={t.valuesLabel}
-      >
-        {t.highlights.map((item, index) => {
-          const Icon = item.icon;
-          const isActive = activeHighlight === index;
-
-          return (
-            <button
-              key={item.title}
-              type="button"
-              onMouseEnter={() => setActiveHighlight(index)}
-              onMouseLeave={() => setActiveHighlight(null)}
-              onFocus={() => setActiveHighlight(index)}
-              onBlur={() => setActiveHighlight(null)}
-              onClick={() =>
-                setActiveHighlight((current) =>
-                  current === index ? null : index,
-                )
-              }
-              aria-expanded={isActive}
-              aria-controls={`team-value-${index}`}
-              className="group flex min-h-[230px] w-full min-w-0 flex-col items-center justify-start rounded-xl px-4 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.05] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d52b] sm:px-5 sm:py-5 lg:px-6"
-            >
-              <span
-                className={`
-                  mb-4 flex h-14 w-14 shrink-0 items-center justify-center
-                  rounded-full transition-all duration-300
-                  ${
-                    isActive
-                      ? 'scale-110 bg-[#f1d52b] text-[#30263d] shadow-[0_0_25px_rgba(241,213,43,0.35)]'
-                      : 'bg-white/[0.07] text-[#f1d52b] group-hover:bg-white/10'
-                  }
-                `}
-              >
-                <Icon
-                  className={`h-7 w-7 transition-transform duration-300 ${isActive ? 'rotate-3 scale-110' : ''}`}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                />
-              </span>
-
-              <span className="w-full break-words text-[10px] font-bold leading-relaxed tracking-[0.13em] text-[#f1d52b] sm:text-[11px]">
-                {item.title}
-              </span>
-
-              <span
-                id={`team-value-${index}`}
-                className={`
-                  mt-3 block w-full max-w-[340px]
-                  text-xs leading-[1.7] text-[#f5f0f7]/90
-                  transition-all duration-300
-                  ${
-                    isActive
-                      ? 'translate-y-0 opacity-100'
-                      : 'translate-y-2 opacity-0'
-                  }
-                `}
-                aria-hidden={!isActive}
-              >
-                {item.description}
-              </span>
-
-              <span
-                className={`mt-3 w-full max-w-[340px] text-[9px] font-medium leading-relaxed tracking-[0.10em] text-[#d8d1dc] transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}`}
-                aria-hidden={!isActive}
-              >
-                {item.keywords}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
-  );
-};
-
-// ============================================
 // 10. TEAM PAGE
 // ============================================
 
@@ -953,215 +754,55 @@ const TeamPage = () => {
 
         {/* PAGE TITLE */}
 
-        <h1
-          id="team-title"
-          className="m-0 text-center text-2xl font-normal tracking-wide text-[#f5f0f7] sm:text-3xl lg:text-4xl"
-        >
-          {t.title}
-        </h1>
-
-        <div
-          className="mx-auto mb-16 mt-4 h-[5px] w-[120px] rounded-full bg-[#f1d52b] sm:mb-20"
-          aria-hidden="true"
-        />
+        <TeamHeader title={t.title} />
 
         {/* TEAM MEMBERS GALLERY */}
 
-        <div
-          className="mx-auto w-full max-w-[1600px] px-1 py-5"
-          aria-label={t.galleryLabel}
-        >
-          <div className="grid grid-cols-3 justify-items-center gap-x-3 gap-y-8 sm:grid-cols-6 sm:gap-x-4 sm:gap-y-10 lg:grid-cols-12 lg:gap-x-3 lg:gap-y-8">
-            {allMembers.map((member, index) => (
-              <button
-                key={member.id}
-                type="button"
-                aria-label={t.viewProfile.replace('{name}', member.name)}
-                onClick={(event) => {
-                  previousFocusRef.current = event.currentTarget;
-                  setActiveMember(member);
-                }}
-                style={{
-                  transform: `translateY(${index % 2 === 0 ? '-8px' : '8px'})`,
-                }}
-                className="group relative z-0 w-full max-w-[90px] cursor-pointer rounded-full border-0 bg-transparent p-0 transition-all duration-300 hover:z-20 hover:scale-105 focus:z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f1d52b] focus-visible:ring-offset-4 focus-visible:ring-offset-[#211a2a]"
-              >
-                <span className="block aspect-[3/5] w-full overflow-hidden rounded-full bg-[#39313f] shadow-[0_8px_25px_rgba(0,0,0,0.25)]">
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+        <TeamMembersGallery
+          members={allMembers}
+          ariaLabel={t.galleryLabel}
+          viewProfileLabel={t.viewProfile}
+          onSelect={(selectedMember, button) => {
+            previousFocusRef.current = button;
+            setActiveMember(selectedMember);
+          }}
+        />
 
         {/* TEAM IDENTITY */}
 
-        <TeamIdentity language={language} />
+        <TeamIdentity
+          title={t.teamIdentityTitle}
+          description={t.teamIdentityDescription}
+          valuesLabel={t.valuesLabel}
+          highlights={t.highlights}
+        />
       </section>
 
       {/* AI ACKNOWLEDGMENT */}
 
       <AIAcknowledgment language={language} />
-
+      
       {/* PROFILE MODAL */}
 
       {activeMember && (
-        <div
-          className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto bg-black/60 px-3 pb-3 pt-[clamp(24px,5vh,56px)] backdrop-blur-[3px] sm:px-6 sm:pb-6 sm:pt-[clamp(32px,6vh,72px)]"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeProfile();
-            }
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="member-modal-title"
-            className="relative my-0 max-h-[calc(100dvh-48px)] w-full max-w-[1080px] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-5 text-left text-[#211a2a] shadow-[0_25px_80px_rgba(0,0,0,0.30)] animate-[modalEnter_0.22s_ease-out] sm:max-h-[calc(100dvh-80px)] sm:p-7 md:p-8"
-          >
-            {/* TOP BAR */}
-
-            <div className="mb-7 flex w-full items-center justify-between">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigateProfile('previous')}
-                  aria-label={t.previousMember}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
-                >
-                  <span aria-hidden="true">&lt;</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateProfile('next')}
-                  aria-label={t.nextMember}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
-                >
-                  <span aria-hidden="true">&gt;</span>
-                </button>
-              </div>
-
-              <span
-                className="ml-auto mr-4 text-[10px] font-medium tracking-wider text-gray-400 tabular-nums"
-                aria-live="polite"
-              >
-                {String(activeIndex + 1).padStart(2, '0')}
-                {' / '}
-                {String(totalMembers).padStart(2, '0')}
-              </span>
-
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={closeProfile}
-                aria-label={t.closeProfile}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-500 transition hover:bg-gray-200 hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#58228e]"
-              >
-                ×
-              </button>
-            </div>
-
-            {/* PROFILE CONTENT */}
-
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-[240px_minmax(0,1fr)] sm:gap-8 md:gap-10">
-              {/* MEMBER IDENTITY */}
-
-              <div className="flex min-w-0 flex-col items-center sm:items-start">
-                <img
-                  src={activeMember.photo}
-                  alt={activeMember.name}
-                  className="h-40 w-40 rounded-2xl object-cover"
-                />
-
-                <h2
-                  id="member-modal-title"
-                  className="mt-5 text-center text-2xl font-semibold sm:text-left"
-                >
-                  {activeMember.name}
-                </h2>
-
-                {/* SOCIAL LINKS */}
-
-                <div className="mt-5 flex items-center gap-5">
-                  <a
-                    href={activeMember.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub"
-                    className="text-gray-400 transition-colors hover:text-[#211a2a]"
-                  >
-                    <GithubIcon />
-                  </a>
-                </div>
-              </div>
-
-              {/* PROFILE INFORMATION */}
-
-              <div className="grid min-w-0 grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-8">
-                {(
-                  [
-                    ['about', 'experience', 'fullstack', 'goals'],
-                    ['superpower', 'helpful', 'future'],
-                  ] as ProfileFieldKey[][]
-                ).map((column) => (
-                <div
-                  key={column[0]}
-                    className="flex min-w-0 flex-col gap-6"
-                  >
-                    {column.map((key) => (
-                      <ProfileField
-                        key={key}
-                        label={t.profileFields[key]}
-                        value={activeMember[key][language]}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* PROFILE PAGINATION */}
-
-            <div className="mt-8 flex flex-col items-center border-t border-gray-100 pt-5">
-              <div
-                className="flex max-w-full flex-wrap items-center justify-center gap-2"
-                aria-label={t.memberNavigation}
-              >
-                {allMembers.map((member, index) => (
-                  <button
-                    key={member.id}
-                    type="button"
-                    onClick={() => setActiveMember(member)}
-                    aria-label={t.goToProfile.replace('{name}', member.name)}
-                    aria-current={activeIndex === index ? 'step' : undefined}
-                    title={member.name}
-                    className={`
-                      h-2 rounded-full transition-all duration-300
-                      focus:outline-none focus-visible:ring-2
-                      focus-visible:ring-[#000000] focus-visible:ring-offset-2
-                      ${
-                        activeIndex === index
-                          ? 'w-6 bg-[#000000]'
-                          : 'w-2 bg-gray-300 hover:bg-[#424242]'
-                      }
-                    `}
-                  />
-                ))}
-              </div>
-
-              <p className="mt-3 text-[10px] text-gray-400">
-                {t.exploreTeam}
-              </p>
-            </div>
-          </div>
-        </div>
+        <ProfileModal
+          member={activeMember}
+          members={allMembers}
+          language={language}
+          activeIndex={activeIndex}
+          totalMembers={totalMembers}
+          profileFields={t.profileFields}
+          previousMember={t.previousMember}
+          nextMember={t.nextMember}
+          closeProfileLabel={t.closeProfile}
+          memberNavigation={t.memberNavigation}
+          goToProfile={t.goToProfile}
+          exploreTeam={t.exploreTeam}
+          closeButtonRef={closeButtonRef}
+          onClose={closeProfile}
+          onNavigate={navigateProfile}
+          onSelectMember={setActiveMember}
+        />
       )}
     </main>
   );

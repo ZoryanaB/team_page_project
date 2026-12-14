@@ -88,6 +88,20 @@ const isProfileIncomplete = (member: MemberProfile): boolean => {
 };
 
 // ============================================
+// GITHUB LINK VALIDATION
+// ============================================
+
+const hasGithubLink = (github: string): boolean => {
+  const trimmedGithub = github.trim();
+
+  return (
+    trimmedGithub !== '' &&
+    trimmedGithub !== 'https://github.com/' &&
+    trimmedGithub !== 'http://github.com/'
+  );
+};
+
+// ============================================
 // PROFILE MODAL
 // ============================================
 
@@ -110,6 +124,7 @@ const ProfileModal = ({
   onSelectMember,
 }: ProfileModalProps) => {
   const showTopSecret = isProfileIncomplete(member);
+  const showGithubIcon = hasGithubLink(member.github);
 
   return (
     <div
@@ -190,17 +205,19 @@ const ProfileModal = ({
 
             {/* SOCIAL LINKS */}
 
-            <div className="mt-5 flex items-center gap-5">
-              <a
-                href={member.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="text-gray-400 transition-colors hover:text-[#211a2a]"
-              >
-                <GithubIcon />
-              </a>
-            </div>
+            {showGithubIcon && (
+              <div className="mt-5 flex items-center gap-5">
+                <a
+                  href={member.github.trim()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="text-gray-400 transition-colors hover:text-[#211a2a]"
+                >
+                  <GithubIcon />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* PROFILE INFORMATION */}

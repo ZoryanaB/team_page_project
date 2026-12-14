@@ -68,8 +68,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "The superpower is still a mystery, but the intrigue is already there!",
-      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
+      en: "",
+      ua: "",
     },
     {
       en: "",
@@ -238,8 +238,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "The superpower is still a mystery, but the intrigue is already there!",
-      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
+      en: "",
+      ua: "",
     },
     {
       en: "",
@@ -442,8 +442,8 @@ export const allMembers: MemberProfile[] = [
       ua: "",
     },
     {
-      en: "The superpower is still a mystery, but the intrigue is already there!",
-      ua: "Суперсила ще не розкрита, але інтрига вже працює!",
+      en: "",
+      ua: "",
     },
     {
       en: "",
